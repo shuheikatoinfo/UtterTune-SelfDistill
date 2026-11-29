@@ -1,0 +1,55 @@
+diff --git a/irodori_tts/config.py b/irodori_tts/config.py
+index 2faa973..d1cc5b5 100644
+--- a/irodori_tts/config.py
++++ b/irodori_tts/config.py
+@@ -243,6 +243,9 @@ class TrainConfig:
+     lora_bias: str = "none"
+     lora_target_modules: str = "diffusion_attn"
+     lora_modules_to_save: str | None = "auto"
++    # Rows of the pretrained text backbone's token embedding trained beside the LoRA weights
++    # (PEFT trainable_token_indices), e.g. the ids of tokens added to the tokenizer.
++    lora_trainable_token_ids: list[int] | None = None
+     seed: int = 0
+ 
+ 
+diff --git a/irodori_tts/dataset.py b/irodori_tts/dataset.py
+index 0ca3f9d..c032a4b 100644
+--- a/irodori_tts/dataset.py
++++ b/irodori_tts/dataset.py
+@@ -312,7 +312,13 @@ class LatentTextDataset(Dataset):
+ 
+         ref_latent: torch.Tensor | None = None
+         has_speaker = False
+-        if self.enable_speaker_condition and self.speaker_group_offsets is not None:
++        ref_latent_path = item.get("ref_latent_path") if self.enable_speaker_condition else None
++        if ref_latent_path:
++            # The row names the reference its audio was synthesized from: condition on that
++            # reference instead of other utterances of the same speaker.
++            ref_latent = self._load_ref_latent(ref_latent_path)
++            has_speaker = True
++        elif self.enable_speaker_condition and self.speaker_group_offsets is not None:
+             speaker_code = int(self.sample_speaker_codes[index])
+             if speaker_code >= 0:
+                 group_start = int(self.speaker_group_offsets[speaker_code])
+diff --git a/irodori_tts/lora.py b/irodori_tts/lora.py
+index 181e986..4331879 100644
+--- a/irodori_tts/lora.py
++++ b/irodori_tts/lora.py
+@@ -17,6 +17,7 @@ LORA_TRAIN_CONFIG_FIELDS = (
+     "lora_bias",
+     "lora_target_modules",
+     "lora_modules_to_save",
++    "lora_trainable_token_ids",
+ )
+ 
+ LORA_ADAPTER_CONFIG_NAME = "adapter_config.json"
+@@ -235,6 +236,9 @@ def build_lora_config_kwargs(
+     )
+     if modules_to_save is not None:
+         kwargs["modules_to_save"] = modules_to_save
++    token_ids = _lookup_config_value(raw, "lora_trainable_token_ids")
++    if token_ids:
++        kwargs["trainable_token_indices"] = {"tok_embeddings": [int(i) for i in token_ids]}
+     return kwargs
+ 
+ 

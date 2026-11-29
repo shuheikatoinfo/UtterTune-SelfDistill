@@ -116,3 +116,18 @@ only if it is the one recommended. Names: `Irodori-TTS-v4.1-Small-UtterTune-ja-S
 Teacher generation: about 22,548 carriers x takes on one 5090, roughly 8 to 12 hours. Local GPU only;
 if the pilot's measured rate puts teacher generation above 24 hours, the author decides on paid GPUs
 then. Training: a few hours per model. Evaluation: about an hour per model.
+
+## Amendments
+
+**2026-11-28, before any reported run (the pilot only).**
+
+1. Correction of a count, no change of method. The section-12 carriers are 23,549 rows
+   (`teachers_text_v3.jsonl` 4,710 + `teachers_text_v4_new.jsonl` 18,839). The 22,548 written above
+   is the number of round-3 Irodori teachers that passed the guard and the reading check on those
+   rows (13,901 after the slow-teacher filter). As in round 3, each of the two files is run on its
+   own, so row i of a file gets shared voice i mod 2,000 and seed 12,345 + i + 100,000 x take.
+2. Settings the table leaves open, as implemented: in the LoRA run the two tag rows belong to the
+   pretrained text backbone, so the trainer gives them upstream's backbone rate (AdamW 1e-5, as in
+   the full fine-tune), not the adapter's 1e-4. The duration predictor, trained in full beside the
+   adapter, holds caption modulation layers that are trained on the no-caption input; Q2's
+   speaking rate is where a change of the caption path through it would show.
