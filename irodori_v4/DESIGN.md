@@ -208,3 +208,12 @@ criteria) was changed; what differs from the plan is listed here.
       0.181, mean F0 of male-prompt clips 217 Hz (base 172 Hz). Whether the shift comes from the high-pitched
       reference voices of every teacher (the voices and the no-caption data are both fixed by this design) or from the
       absence of captions in training, or both, is not separated by these runs.
+11. Sensitivity of Q2's gender agreement to the 165 Hz threshold (post hoc, from the stored per-prompt F0; the design's
+    rule and the reported numbers are unchanged; `results/q2_threshold_sensitivity.json`). 165 Hz sits low for these
+    outputs: the base's male-prompt clips have a median F0 of 160 Hz, so many are counted as female, and the base's
+    own agreement is 0.725 at 165 Hz, 0.905 at 200 Hz. The failure does not depend on the threshold: against the base at
+    the same threshold, LoRA and full fine-tune lose 17 to 40 points at every threshold from 150 to 220 Hz (30 and 29
+    points at 165 Hz; only at 140 Hz, where the base itself agrees on 0.445, is it 5 to 7). Threshold-free, the
+    probability that a female-prompt clip has a higher F0 than a male-prompt clip is 0.947 (base), 0.863 (LoRA), 0.830
+    (full), 0.933 (LoRA at 500 steps): the ordering is partly kept, so much of the 30 points is the whole F0 range moving
+    up (male-prompt median 160 Hz -> 241 / 262 Hz, female 262 -> 324 / 367 Hz), and part is a loss of separation.

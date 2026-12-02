@@ -1,0 +1,111 @@
+{
+ "note": "Post-hoc sensitivity of Q2's gender agreement to the F0 threshold, from the stored per-prompt F0 (no new synthesis). The design's rule (165 Hz) is unchanged and is the one reported.",
+ "thresholds_hz": [
+  140,
+  150,
+  165,
+  180,
+  190,
+  200,
+  210,
+  220
+ ],
+ "gender_agreement": {
+  "base": [
+   0.445,
+   0.575,
+   0.725,
+   0.84,
+   0.885,
+   0.905,
+   0.925,
+   0.925
+  ],
+  "lora": [
+   0.375,
+   0.395,
+   0.42,
+   0.44,
+   0.485,
+   0.525,
+   0.565,
+   0.59
+  ],
+  "full": [
+   0.39,
+   0.4,
+   0.435,
+   0.48,
+   0.52,
+   0.545,
+   0.585,
+   0.62
+  ],
+  "lora_s500": [
+   0.38,
+   0.395,
+   0.48,
+   0.545,
+   0.585,
+   0.64,
+   0.675,
+   0.7
+  ]
+ },
+ "difference_from_base_points": {
+  "lora": [
+   -7,
+   -18,
+   -30,
+   -40,
+   -40,
+   -38,
+   -36,
+   -34
+  ],
+  "full": [
+   -5,
+   -17,
+   -29,
+   -36,
+   -36,
+   -36,
+   -34,
+   -31
+  ],
+  "lora_s500": [
+   -6,
+   -18,
+   -24,
+   -29,
+   -30,
+   -26,
+   -25,
+   -23
+  ]
+ },
+ "auc_female_f0_above_male_f0": {
+  "base": 0.947,
+  "lora": 0.863,
+  "full": 0.83,
+  "lora_s500": 0.933
+ },
+ "median_f0_hz": {
+  "base": {
+   "female_prompts": 262.2,
+   "male_prompts": 160.2
+  },
+  "lora": {
+   "female_prompts": 323.5,
+   "male_prompts": 240.9
+  },
+  "full": {
+   "female_prompts": 367.2,
+   "male_prompts": 261.8
+  },
+  "lora_s500": {
+   "female_prompts": 325.9,
+   "male_prompts": 210.5
+  }
+ }
+}
