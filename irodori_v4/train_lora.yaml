@@ -58,6 +58,9 @@ train:
   latent_length_bucket_size: 0
   allow_tf32: true
   compile_model: false
+  # Recomputes activations in the backward pass: the same arithmetic as upstream's default, in a fraction of the
+  # memory. Without it the micro-batch of 32 needs more than the 27 GB of an RTX 5090 (the pilot's LoRA probe).
+  gradient_checkpointing: true
   precision: bf16
   optimizer: adamw
   learning_rate: 0.0001

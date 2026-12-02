@@ -1,0 +1,80 @@
+{
+ "teachers_text_v3": {
+  "rule": "first take of at most 5 that lasts >= 0.5 s and in which kana-whisper hears the target reading; voice = shared voice (row mod 2000); seed 12345 + row + 100000 x take; no caption; no watermark",
+  "text": "teachers_text_v3.jsonl",
+  "rows": "all",
+  "kept": 4521,
+  "dropped": 189,
+  "takes_hist": {
+   "1": 4234,
+   "2": 204,
+   "3": 46,
+   "4": 25,
+   "5": 12
+  },
+  "voices": 2000,
+  "seconds_this_run": 5236,
+  "seconds_total": 5236,
+  "complete": true
+ },
+ "teachers_text_v4_new": {
+  "rule": "first take of at most 5 that lasts >= 0.5 s and in which kana-whisper hears the target reading; voice = shared voice (row mod 2000); seed 12345 + row + 100000 x take; no caption; no watermark",
+  "text": "teachers_text_v4_new.jsonl",
+  "rows": "all",
+  "kept": 18054,
+  "dropped": 785,
+  "takes_hist": {
+   "1": 16958,
+   "2": 728,
+   "3": 198,
+   "4": 120,
+   "5": 50
+  },
+  "voices": 2000,
+  "seconds_this_run": 20761,
+  "seconds_total": 20761,
+  "complete": true
+ },
+ "slow_teacher_filter": {
+  "backbone": "irodori",
+  "rule": "drop if seconds per plain character > 0.22 (section 16 item 2)",
+  "in": 22575,
+  "kept": 15178,
+  "dropped": 7397,
+  "s_per_char_q10_50_90": {
+   "0.1": 0.174,
+   "0.5": 0.205,
+   "0.9": 0.275
+  },
+  "src": "$W/teachers/train_all.jsonl"
+ },
+ "pilot_slow_teacher_filter": {
+  "backbone": "irodori",
+  "rule": "drop if seconds per plain character > 0.22 (section 16 item 2)",
+  "in": 954,
+  "kept": 617,
+  "dropped": 337,
+  "s_per_char_q10_50_90": {
+   "0.1": 0.176,
+   "0.5": 0.206,
+   "0.9": 0.271
+  },
+  "src": "$W/pilot/teachers/teachers.jsonl"
+ },
+ "pilot_teachers": {
+  "rule": "first take of at most 5 that lasts >= 0.5 s and in which kana-whisper hears the target reading; voice = shared voice (row mod 2000); seed 12345 + row + 100000 x take; no caption; no watermark",
+  "text": "teachers_text_v4_new.jsonl",
+  "rows": "0:18000:18",
+  "kept": 954,
+  "dropped": 46,
+  "takes_hist": {
+   "1": 898,
+   "2": 33,
+   "3": 15,
+   "4": 6,
+   "5": 2
+  },
+  "voices": 2000,
+  "seconds_this_run": 1919
+ }
+}

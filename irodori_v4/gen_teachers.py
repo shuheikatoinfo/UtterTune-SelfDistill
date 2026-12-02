@@ -14,7 +14,10 @@ Same seeds as round 3: seed + row + 100,000 x take. Watermark off: it would be l
 Writes OUT/latents/<row>.pt, OUT/teachers.jsonl (manifest rows for the upstream trainer, plus
 `ref_latent_path`, the voice's reference latent, which the patched dataset conditions on),
 OUT/dropped.jsonl, and OUT/provenance.json (counts, takes histogram). Rows already in the manifest
-or the drop log are skipped, so an interrupted run continues where it stopped.
+or the drop log are skipped, so an interrupted run continues where it stopped. With --deadline
+(unix time) a run stops after the row it is on once the deadline has passed, and exits with 75
+(EX_TEMPFAIL): the command is run again to continue, for a job whose time limit is shorter than
+the whole generation.
 """
 from __future__ import annotations
 
@@ -40,9 +43,22 @@ NUM_VOICES = 2000
 
 
 def read_jsonl(path: Path) -> list[dict]:
+    """The rows of a JSONL file; a last line cut short by a killed run is dropped from the file, so the
+    run that resumes neither fails on it nor counts the row as done."""
     if not path.exists():
         return []
-    return [json.loads(line) for line in path.open(encoding="utf-8") if line.strip()]
+    lines = path.read_text(encoding="utf-8").split("\n")
+    rows = []
+    for number, line in enumerate(lines):
+        if not line.strip():
+            continue
+        try:
+            rows.append(json.loads(line))
+        except json.JSONDecodeError:
+            if number < len(lines) - 1 and any(rest.strip() for rest in lines[number + 1:]):
+                raise
+            path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+    return rows
 
 
 def main() -> None:
@@ -51,6 +67,7 @@ def main() -> None:
     parser.add_argument("--voices", type=Path, required=True, help="directory of the shared voices' bank_spk_*.pt latents")
     parser.add_argument("--out-dir", type=Path, required=True)
     parser.add_argument("--rows", default=None, help="start:stop:step slice of the text rows (default: all)")
+    parser.add_argument("--deadline", type=float, default=None, help="unix time after which to stop at a row boundary")
     args = parser.parse_args()
 
     voices = sorted(args.voices.glob("bank_spk_*.pt"))[:NUM_VOICES]
@@ -72,8 +89,12 @@ def main() -> None:
     codec = tts.runtime.codec
     checker = Checker(device=0)
     t0 = time.time()
+    stopped_early = False
     with manifest_path.open("a", encoding="utf-8") as manifest, dropped_path.open("a", encoding="utf-8") as dropped:
         for n, i in enumerate(todo):
+            if args.deadline is not None and time.time() > args.deadline:
+                stopped_early = True
+                break
             row, voice = rows[i], voices[i % NUM_VOICES]
             fails = []
             for take in range(MAX_TAKES):
@@ -104,15 +125,21 @@ def main() -> None:
                 print(f"[teachers] {n + 1}/{len(todo)}  {rate:.2f} s/row  eta {rate * (len(todo) - n - 1) / 3600:.1f} h", flush=True)
 
     kept, drops = read_jsonl(manifest_path), read_jsonl(dropped_path)
+    earlier = args.out_dir / "provenance.json"
+    seconds_before = json.loads(earlier.read_text(encoding="utf-8")).get("seconds_total", 0) if earlier.exists() else 0
     provenance = {
         "rule": "first take of at most 5 that lasts >= 0.5 s and in which kana-whisper hears the target reading; "
                 "voice = shared voice (row mod 2000); seed 12345 + row + 100000 x take; no caption; no watermark",
         "text": args.text.name, "rows": args.rows or "all", "kept": len(kept), "dropped": len(drops),
         "takes_hist": dict(sorted(Counter(str(r["take"] + 1) for r in kept).items())),
         "voices": NUM_VOICES, "seconds_this_run": round(time.time() - t0),
+        "seconds_total": seconds_before + round(time.time() - t0),
+        "complete": not stopped_early,
     }
     (args.out_dir / "provenance.json").write_text(json.dumps(provenance, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"[teachers] DONE {provenance}", flush=True)
+    print(f"[teachers] {'STOPPED at the deadline' if stopped_early else 'DONE'} {provenance}", flush=True)
+    if stopped_early:
+        sys.exit(75)
 
 
 if __name__ == "__main__":

@@ -2,7 +2,9 @@
 # The Irodori-TTS-v4.1-Small runs of DESIGN.md, stage by stage, on one local GPU, one job at a time.
 #   bash irodori_v4/run_all.sh STAGE [STAGE ...]
 # Stages, in order: teachers train_lora train_full validate_lora validate_full q1 q2
-#   teachers       section-12 teachers (each text file on its own, as in round 3), slow-teacher filter
+#   teachers       section-12 teachers (each text file on its own, as in round 3), slow-teacher filter;
+#                  with TEACHERS_MAX_SECONDS the stage stops cleanly after that long (exit 75) and the same
+#                  command continues it
 #   train_<m>      m = lora | full, 4,000 steps, checkpoints every 500
 #   validate_<m>   the 144 validation items at 500 / 1,000 / 2,000 / 4,000 steps, then the round-3 rule
 #   q1             the 319 test items: base arms once, the tag arm of each chosen checkpoint, measurement
@@ -41,15 +43,19 @@ for stage in "$@"; do
   say "$stage start"
   case $stage in
     teachers)
+      deadline=$(( $(date +%s) + ${TEACHERS_MAX_SECONDS:-31536000} ))
       for f in teachers_text_v3 teachers_text_v4_new; do
         "$PY" "$HERE/gen_teachers.py" --text "$DATASET_DIR/text/$f.jsonl" --voices "$DATASET_DIR/shared_voices/latents" \
-          --out-dir "$W/teachers/$f" >> "$W/logs/teachers_$f.log" 2>&1
+          --out-dir "$W/teachers/$f" --deadline "$deadline" >> "$W/logs/teachers_$f.log" 2>&1 \
+          || { code=$?; say "teachers stopped, exit $code ($f)"; exit "$code"; }
       done
       cat "$W/teachers/teachers_text_v3/teachers.jsonl" "$W/teachers/teachers_text_v4_new/teachers.jsonl" > "$W/teachers/train_all.jsonl"
-      python3 "$REPO_ROOT/scripts/eval/round3_filter_teachers.py" irodori "$W/teachers/train_all.jsonl" "$W/teachers/train_filtered.jsonl" ;;
+      "$PY" "$REPO_ROOT/scripts/eval/round3_filter_teachers.py" irodori "$W/teachers/train_all.jsonl" "$W/teachers/train_filtered.jsonl" ;;
     train_lora|train_full)
       m=${stage#train_}
-      bash "$HERE/train.sh" "$m" "$W/tag_base" "$W/teachers/train_filtered.jsonl" "$W/$m" > "$W/logs/train_$m.log" 2>&1 ;;
+      # The trainer writes a manifest index beside the manifest; each model gets its own copy of the teachers' manifest.
+      mkdir -p "$W/$m"; cp "$W/teachers/train_filtered.jsonl" "$W/$m/manifest.jsonl"
+      bash "$HERE/train.sh" "$m" "$W/tag_base" "$W/$m/manifest.jsonl" "$W/$m" > "$W/logs/train_$m.log" 2>&1 ;;
     validate_lora|validate_full)
       m=${stage#validate_}
       for set in sel105 deveasy; do

@@ -131,3 +131,62 @@ then. Training: a few hours per model. Evaluation: about an hour per model.
    the full fine-tune), not the adapter's 1e-4. The duration predictor, trained in full beside the
    adapter, holds caption modulation layers that are trained on the no-caption input; Q2's
    speaking rate is where a change of the caption path through it would show.
+
+**2026-12-02, after the runs (pilot, teachers, both trainings, validation, Q1, Q2 all done once).** Measured
+numbers are in `irodori_v4/results/`. Nothing in the design body (inputs, rules, N, seeds, grid, pass
+criteria) was changed; what differs from the plan is listed here.
+
+1. Cost, measured (replaces the Cost section's estimates). Teachers: 1.10 to 1.92 s per row (the pilot's
+   first 1,000 rows 1.92 s, the full run 1.10 s), 7.2 h for all 23,549 rows in one job, against the
+   12.6 h extrapolated from the pilot. Training, with activation checkpointing: LoRA 98 min (about
+   1.2 s per step, peak reserved GPU memory 7.7 GiB), full fine-tune 124 min (about 1.5 s per step, peak
+   reserved 16.5 GiB in the 30-step probe; the job's whole-GPU increment was 17.7 GiB). Validation 82 min
+   for both models, Q1 63 min, Q2 35 min. Everything ran on the local RTX 5090 (32 GiB); about 14 h of job time in total.
+2. Teachers' source. The released dataset (UtterTune-SelfDistill-data) was read from a local copy; all 33,672
+   files of its `SHA256SUMS` matched (including `text/` and `shared_voices/`). Its 42 evaluation voices were
+   not used from it: the run uses the round-3 voice file (`EVAL_SPEAKERS_JSON`), whose bytes differ from the
+   released `eval_voices/selected_42.json` (different layout; all 42 entries agree in ReazonSpeech file
+   name and transcript).
+3. Coco-Nut file. The repository's top-level `test.csv` (578 ids, columns `characteristics_prompt_1..5`) is the
+   one `synthesize_captions.py` reads; `attribute/test.csv` and `humoresque/test.csv` have other columns.
+   The selection rule gives N = 200 (ids 0015 to 2019; 127 name 男性, 73 name 女性).
+4. The pilot was run again, and the training configuration gained one line. The first pilot's training stopped
+   at step 1 with `CUDA driver error: device not ready` (WSL2). The rerun's 40-step probe then ran out of
+   memory at 27.2 GiB allocated (cap 27.5 GiB) at the planned micro-batch of 32, so both training
+   configurations now set `gradient_checkpointing: true` (upstream's option: activations are recomputed in
+   the backward pass; objective, batch, precision, learning rates and seed are unchanged). It applies to the
+   pilot and to both reported trainings; no run without it exists to compare against.
+   Tooling added for this: `train_probe.py` (memory cap, peak memory, seconds per step through
+   `TRAIN_ENTRY` in `train.sh`), `pilot.sh`, `pilot_checks.py`.
+5. Pilot result (never reported as a result). (a) the two tags are one id each (102,400 / 102,401) in 617 of 617
+   teacher sentences, on the training path and on the inference path with upstream's rare-token splitter;
+   (b) the logged loss falls from 0.984 (mean of the first quarter of logged steps) to 0.882 (last quarter);
+   (c) all 24 caption key/value LoRA B matrices are exactly zero after 300 steps; (d) tagged synthesis: the first
+   three sentences did not separate the tag from the sentence context (the base read two of them with the tagged
+   reading from the plain kanji), so eight sentences whose plain reading differs from the tagged one were added after
+   seeing that: the tagged reading is in the transcript for 7 of 8 (the base, plain, 0 of 7 where it differs;
+   one case, 一日 as ツイタチ, came out as イタチ). Hearing the clips is left to the author; their locations
+   and transcripts are in `results/pilot.json`.
+6. Teachers. 22,575 of 23,549 rows were kept (4,521 of 4,710 and 18,054 of 18,839); 974 dropped after five takes
+   (all by the reading check, none by length). Takes needed (1 to 5): 21,192 / 932 / 244 / 145 / 62 of the kept.
+   The slow-teacher filter kept 15,178 and dropped 7,397 (s per character 10th/50th/90th percentile
+   0.174 / 0.205 / 0.275). `gen_teachers.py` gained `--deadline` and `run_all.sh` `TEACHERS_MAX_SECONDS` so that a job
+   limit could stop the run cleanly; it was not needed. The filter step runs under the upstream environment's Python.
+7. Environment. The Python builds differ from the earlier session's pyenv 3.10.18: both environments use a standalone
+   CPython 3.10.18 (uv) with the earlier environments' packages (upstream: torch 2.10.0+cu128; metrics: torch
+   2.8.0+cu128). Upstream is at the pinned commit with `upstream.patch` applied.
+8. Selection (the round-3 rule, applied as written). LoRA: 4,000 steps (144-item kana CER 0.0993 / 0.0737 / 0.0728 / 0.0651 at
+   500 / 1,000 / 2,000 / 4,000; 500 excluded for exhausting the takes on one selection item). Full: 1,000 steps (CER
+   0.0721 / 0.0722 / 0.0705 / 0.0689; all four within 0.005 of the best, so a tie broken by UTMOSv2
+   2.807 / 2.817 / 2.794 / 2.813). Redraws on the 105 selection items: LoRA 2 / 2 / 1 / 1, full 0 / 0 / 1 / 1.
+   The Q1 stage was interrupted once, after its base arms, because the job could not read the checkpoint
+   directories; it was continued with the base arms kept (same inputs, seeds, guard), and no number was
+   chosen between runs.
+9. Q2 outcome. Neither model passes the Q2 rule. Gender agreement (base 0.725): LoRA 0.420, full 0.435, i.e.
+   30.5 and 29.0 points below the base against the 5-point limit; kana CER is within the limit (base 0.0003,
+   LoRA 0.0003, full 0.0008). For the prompts naming 男性 the agreement is 0.567 (base), 0.087 (LoRA), 0.110 (full);
+   mean F0 of the male-prompt clips rises from 172 Hz to 241 and 265 Hz. UTMOSv2 3.08 -> 2.61 / 2.43;
+   speaking rate 6.42 -> 6.69 / 6.14 morae per second. Because the full fine-tune fails, the design's
+   encoder-frozen third model would be trained; it was not started, since the instruction for this
+   run keeps the work at two models and leaves that decision to the author. The LoRA also fails although its
+   caption key/value weights are exactly zero in the pilot (c); the cause is not examined here.

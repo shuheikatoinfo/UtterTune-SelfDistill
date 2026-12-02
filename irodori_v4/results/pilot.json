@@ -1,0 +1,286 @@
+{
+ "note": "Plumbing only; never reported as a result (DESIGN.md Pilot). $W is the run directory (irodori_v41 under the work root); wav paths are relative to it.",
+ "attempts": [
+  {
+   "dir": "pilot/lora",
+   "outcome": "stopped at step 1: RuntimeError: CUDA driver error: device not ready (WSL2); config.json only"
+  },
+  {
+   "dir": "pilot/lora_probe",
+   "outcome": "40-step probe without activation checkpointing: out of memory at 27.16 GiB allocated (cap 27.5 GiB)"
+  },
+  {
+   "dir": "pilot/lora_probe_gc_b, pilot/lora_r2_b",
+   "outcome": "completed, with gradient checkpointing"
+  }
+ ],
+ "a_tags_single_id": {
+  "ok": true,
+  "rows_checked": 617,
+  "tag_ids": [
+   102400,
+   102401
+  ],
+  "training_path": {
+   "single_id_rows": 617,
+   "failures": [],
+   "ok": true
+  },
+  "inference_path_with_rare_token_splitter": {
+   "single_id_rows": 617,
+   "failures": [],
+   "ok": true
+  }
+ },
+ "b_loss": {
+  "logged_points": 30,
+  "first_quarter_mean": 0.9838,
+  "last_quarter_mean": 0.882,
+  "steps": [
+   10,
+   300
+  ],
+  "ok": true,
+  "note": "trainer log lines \"step=N loss=...\" every 10 steps"
+ },
+ "c_caption_kv_lora": {
+  "caption_kv_tensors": 48,
+  "caption_kv_lora_B_tensors": 24,
+  "nonzero_lora_B": {},
+  "lora_A_max_abs_min": 0.04416366294026375,
+  "ok": true
+ },
+ "d_tagged_synthesis": {
+  "judged": "by ear, left to the author; the transcripts (kana-whisper) are the pilot's stand-in",
+  "first_3_sentences": {
+   "seed": 0,
+   "cases": [
+    {
+     "plain": "夜の公園には人気がなく、静かだった。",
+     "tagged": "夜の公園には<PHON_START>ヒトケ<PHON_END>がなく、静かだった。",
+     "reading": "ヒトケ",
+     "voice": "bank_spk_00001",
+     "base_plain": {
+      "wav": "$W/pilot/lora_r2_b/listen/0_base_plain.wav",
+      "transcript": "ヨルノコーエンニワヒトケガナク、シズカダッタ",
+      "target_reading_in_transcript": true
+     },
+     "pilot_tagged": {
+      "wav": "$W/pilot/lora_r2_b/listen/0_pilot_tagged.wav",
+      "transcript": "ヨルノコーエンニワヒトケガナク、シズカダッタ",
+      "target_reading_in_transcript": true
+     }
+    },
+    {
+     "plain": "この市場では毎朝新鮮な魚が売られています。",
+     "tagged": "この<PHON_START>イ'チバ<PHON_END>では毎朝新鮮な魚が売られています。",
+     "reading": "イチバ",
+     "voice": "bank_spk_00002",
+     "base_plain": {
+      "wav": "$W/pilot/lora_r2_b/listen/1_base_plain.wav",
+      "transcript": "コノイチバデワ、マイアサシンセンナサカナガウラレテイマス",
+      "target_reading_in_transcript": true
+     },
+     "pilot_tagged": {
+      "wav": "$W/pilot/lora_r2_b/listen/1_pilot_tagged.wav",
+      "transcript": "コノイチバデワ、マイアサシンセンナサカナガウラレテイマス",
+      "target_reading_in_transcript": true
+     }
+    },
+    {
+     "plain": "来月の一日に新しい仕事が始まります。",
+     "tagged": "来月の<PHON_START>ツ'イタチ<PHON_END>に新しい仕事が始まります。",
+     "reading": "ツイタチ",
+     "voice": "bank_spk_00003",
+     "base_plain": {
+      "wav": "$W/pilot/lora_r2_b/listen/2_base_plain.wav",
+      "transcript": "ナイゲツノツイタチニ、アタラシーシゴトガハジマリマス",
+      "target_reading_in_transcript": true
+     },
+     "pilot_tagged": {
+      "wav": "$W/pilot/lora_r2_b/listen/2_pilot_tagged.wav",
+      "transcript": "ライゲツノイタチニ、アタラシーシゴトガハジマリマス",
+      "target_reading_in_transcript": false
+     }
+    }
+   ],
+   "ok": true
+  },
+  "discriminating_8_sentences": {
+   "case_set": "discriminating",
+   "seed": 0,
+   "cases": [
+    {
+     "plain": "今日は朝から雨が降っています。",
+     "tagged": "<PHON_START>コンニチ<PHON_END>は朝から雨が降っています。",
+     "reading": "コンニチ",
+     "voice": "bank_spk_00001",
+     "base_plain": {
+      "wav": "$W/pilot/lora_r2_b/listen_discriminating/0_base_plain.wav",
+      "transcript": "キョーワアサカラアメガフッテイマス",
+      "target_reading_in_transcript": false
+     },
+     "pilot_tagged": {
+      "wav": "$W/pilot/lora_r2_b/listen_discriminating/0_pilot_tagged.wav",
+      "transcript": "コンニチワ、アサカラアメガフッテイマス",
+      "target_reading_in_transcript": true
+     }
+    },
+    {
+     "plain": "明日の会議は十時から始まります。",
+     "tagged": "<PHON_START>ミョーニチ<PHON_END>の会議は十時から始まります。",
+     "reading": "ミョーニチ",
+     "voice": "bank_spk_00002",
+     "base_plain": {
+      "wav": "$W/pilot/lora_r2_b/listen_discriminating/1_base_plain.wav",
+      "transcript": "アシタノカイギワ、ジュージカラハジマリマス",
+      "target_reading_in_transcript": false
+     },
+     "pilot_tagged": {
+      "wav": "$W/pilot/lora_r2_b/listen_discriminating/1_pilot_tagged.wav",
+      "transcript": "ミョーニチノカイギワ、ジュージカラハジマリマス",
+      "target_reading_in_transcript": true
+     }
+    },
+    {
+     "plain": "私の家は駅から歩いて五分です。",
+     "tagged": "私の<PHON_START>ウチ<PHON_END>は駅から歩いて五分です。",
+     "reading": "ウチ",
+     "voice": "bank_spk_00003",
+     "base_plain": {
+      "wav": "$W/pilot/lora_r2_b/listen_discriminating/2_base_plain.wav",
+      "transcript": "ワタシノイエワ、エキカラアルイテゴフンデス",
+      "target_reading_in_transcript": false
+     },
+     "pilot_tagged": {
+      "wav": "$W/pilot/lora_r2_b/listen_discriminating/2_pilot_tagged.wav",
+      "transcript": "ワタシノウチワ、エキカラアルイテゴフンデス",
+      "target_reading_in_transcript": true
+     }
+    },
+    {
+     "plain": "犯人の行方はまだ分かっていません。",
+     "tagged": "犯人の<PHON_START>ユクカタ<PHON_END>はまだ分かっていません。",
+     "reading": "ユクカタ",
+     "voice": "bank_spk_00004",
+     "base_plain": {
+      "wav": "$W/pilot/lora_r2_b/listen_discriminating/3_base_plain.wav",
+      "transcript": "ハンニンノユクエワマダワカッテイマセン",
+      "target_reading_in_transcript": false
+     },
+     "pilot_tagged": {
+      "wav": "$W/pilot/lora_r2_b/listen_discriminating/3_pilot_tagged.wav",
+      "transcript": "ハンニンノユクカタワマダワカッテイマセン",
+      "target_reading_in_transcript": true
+     }
+    },
+    {
+     "plain": "昨日の夜は早く寝ました。",
+     "tagged": "<PHON_START>サクジツ<PHON_END>の夜は早く寝ました。",
+     "reading": "サクジツ",
+     "voice": "bank_spk_00005",
+     "base_plain": {
+      "wav": "$W/pilot/lora_r2_b/listen_discriminating/4_base_plain.wav",
+      "transcript": "キノーノヨルワハヤクネマシタ",
+      "target_reading_in_transcript": false
+     },
+     "pilot_tagged": {
+      "wav": "$W/pilot/lora_r2_b/listen_discriminating/4_pilot_tagged.wav",
+      "transcript": "サクジツノヨルワハヤクネマシタ",
+      "target_reading_in_transcript": true
+     }
+    },
+    {
+     "plain": "彼女は話すのが上手だ。",
+     "tagged": "彼女は話すのが<PHON_START>ウワテ<PHON_END>だ。",
+     "reading": "ウワテ",
+     "voice": "bank_spk_00006",
+     "base_plain": {
+      "wav": "$W/pilot/lora_r2_b/listen_discriminating/5_base_plain.wav",
+      "transcript": "カノジョワハナスノガジョーズダ",
+      "target_reading_in_transcript": false
+     },
+     "pilot_tagged": {
+      "wav": "$W/pilot/lora_r2_b/listen_discriminating/5_pilot_tagged.wav",
+      "transcript": "カノジョワハナスノガウワテダ",
+      "target_reading_in_transcript": true
+     }
+    },
+    {
+     "plain": "来月の一日に新しい仕事が始まります。",
+     "tagged": "来月の<PHON_START>ツ'イタチ<PHON_END>に新しい仕事が始まります。",
+     "reading": "ツイタチ",
+     "voice": "bank_spk_00007",
+     "base_plain": {
+      "wav": "$W/pilot/lora_r2_b/listen_discriminating/6_base_plain.wav",
+      "transcript": "ライゲツノツイタチニ、アタラシーシゴトガハジマリマス",
+      "target_reading_in_transcript": true
+     },
+     "pilot_tagged": {
+      "wav": "$W/pilot/lora_r2_b/listen_discriminating/6_pilot_tagged.wav",
+      "transcript": "ライゲツノ、イタチニアタラシーシゴトガハジマリマス",
+      "target_reading_in_transcript": false
+     }
+    },
+    {
+     "plain": "高校の生物の授業は楽しかった。",
+     "tagged": "高校の<PHON_START>ナマモノ<PHON_END>の授業は楽しかった。",
+     "reading": "ナマモノ",
+     "voice": "bank_spk_00008",
+     "base_plain": {
+      "wav": "$W/pilot/lora_r2_b/listen_discriminating/7_base_plain.wav",
+      "transcript": "コーコーノセーブツノジュギョーワタノシカッタ",
+      "target_reading_in_transcript": false
+     },
+     "pilot_tagged": {
+      "wav": "$W/pilot/lora_r2_b/listen_discriminating/7_pilot_tagged.wav",
+      "transcript": "コーコーノ、ナマモノノジュギョーワタノシカッタ",
+      "target_reading_in_transcript": true
+     }
+    }
+   ],
+   "ok": true
+  }
+ },
+ "memory_and_speed": {
+  "lora_probe_gc_40_steps": {
+   "max_steps": 40,
+   "optimizer_calls": 40,
+   "gpu": "NVIDIA GeForce RTX 5090",
+   "gpu_total_mib": 32607,
+   "cap_mib": 27500.0,
+   "peak_allocated_mib": 6514,
+   "peak_reserved_mib": 7360,
+   "seconds_per_step_median": 1.366,
+   "seconds_per_step_mean": 1.892,
+   "wall_seconds": 97,
+   "error": null
+  },
+  "lora_pilot_gc_300_steps": {
+   "max_steps": 300,
+   "optimizer_calls": 300,
+   "gpu": "NVIDIA GeForce RTX 5090",
+   "gpu_total_mib": 32607,
+   "cap_mib": 27500.0,
+   "peak_allocated_mib": 6514,
+   "peak_reserved_mib": 7688,
+   "seconds_per_step_median": 1.181,
+   "seconds_per_step_mean": 1.336,
+   "wall_seconds": 430,
+   "error": null
+  },
+  "full_probe_gc_30_steps": {
+   "max_steps": 30,
+   "optimizer_calls": 60,
+   "gpu": "NVIDIA GeForce RTX 5090",
+   "gpu_total_mib": 32607,
+   "cap_mib": 27500.0,
+   "peak_allocated_mib": 15550,
+   "peak_reserved_mib": 16534,
+   "seconds_per_step_median": 1.495,
+   "seconds_per_step_mean": 2.149,
+   "wall_seconds": 119,
+   "error": null
+  }
+ }
+}
