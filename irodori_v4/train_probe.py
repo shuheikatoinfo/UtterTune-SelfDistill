@@ -11,7 +11,9 @@ is written when the process ends, whether the trainer finished or failed, and ho
 and reserved memory (the reserved peak is what the declaration has to cover), the time between
 optimizer steps, and the error if there was one. The memory cap makes the allocator release cached blocks, so a run that
 nears the cap reports a reserved peak near it; the allocated peak is the need. Seconds per step is the median over the steps
-after the first five, which include warm-up of the data loader and the allocator.
+after the first five, which include warm-up of the data loader and the allocator. The report also
+counts the rows that reached the model with a caption (any caption token unmasked, before the
+trainer's caption dropout), so a manifest with caption rows can be seen to put them into batches.
 """
 from __future__ import annotations
 
@@ -57,13 +59,28 @@ def main() -> None:
             "seconds_per_step_median": round(statistics.median(steady), 3) if steady else None,
             "seconds_per_step_mean": round(statistics.mean(steady), 3) if steady else None,
             "wall_seconds": round(time.perf_counter() - started),
+            "rows_into_model": rows_seen["rows"],
+            "rows_with_caption_into_model": rows_seen["with_caption"],
             "error": error,
         }
         report_path.write_text(json.dumps(report, indent=1), encoding="utf-8")
         print(f"[probe] {report}", flush=True)
 
-    atexit.register(write_report)
     sys.path.insert(0, str(UPSTREAM))
+    from irodori_tts.model import TextToLatentRFDiT
+
+    rows_seen = {"rows": 0, "with_caption": 0}
+    forward = TextToLatentRFDiT.forward
+
+    def counting_forward(self, *args, **kwargs):
+        caption_mask = kwargs.get("caption_mask")
+        if caption_mask is not None:
+            rows_seen["rows"] += int(caption_mask.shape[0])
+            rows_seen["with_caption"] += int(caption_mask.any(dim=1).sum())
+        return forward(self, *args, **kwargs)
+
+    TextToLatentRFDiT.forward = counting_forward
+    atexit.register(write_report)
     sys.argv[0] = str(UPSTREAM / "train.py")
     try:
         runpy.run_path(sys.argv[0], run_name="__main__")

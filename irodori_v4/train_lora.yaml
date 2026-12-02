@@ -77,7 +77,8 @@ train:
   max_text_len: 256
   max_caption_len: 512
   # Upstream v4 values: variable-length targets, per-utterance RF loss, condition dropout that
-  # keeps the unconditional branch CFG uses trained. No teacher has a caption.
+  # keeps the unconditional branch CFG uses trained. No round-1 teacher has a caption; round 2's
+  # caption teachers (DESIGN.md) do.
   text_condition_dropout: 0.1
   speaker_condition_dropout: 0.1
   caption_condition_dropout: 0.1

@@ -217,3 +217,63 @@ criteria) was changed; what differs from the plan is listed here.
     probability that a female-prompt clip has a higher F0 than a male-prompt clip is 0.947 (base), 0.863 (LoRA), 0.830
     (full), 0.933 (LoRA at 500 steps): the ordering is partly kept, so much of the 30 points is the whole F0 range moving
     up (male-prompt median 160 Hz -> 241 / 262 Hz, female 262 -> 324 / 367 Hz), and part is a loss of separation.
+
+**2026-12-02, round 2 (r2), before any r2 teacher or reported run.** A change of design, for the author to
+approve before the long runs. Round 1 (all of the above, `results/` outside `results/r2/`, and every
+directory of the run except `r2/`) stays as it is and is reported as it is; r2 is a second, separate run.
+
+1. Why. In round 1 neither model passed Q2 (gender agreement 0.420 and 0.435 against the base's 0.725; items 9
+   to 11). 99% of the 2,000 shared voices, and so of the teachers, are above 165 Hz, and no teacher had a
+   caption. The author chose to remake the teachers with both changes: low-pitched reference voices, and
+   caption teachers.
+2. Low voices (`make_low_voices.py`). Made the way the shared voices were, by a TTS with no reference audio:
+   the frozen base reads one fixed sentence, `それでは、ゆっくり言うね。楽しくて、つい顔がにやけちゃうんだ。もう一度、落ち着いて。`
+   (one of the shared voices' anchor sentences; they have no single common sentence, so the calmest one with no
+   exclamation was taken), from a Coco-Nut **train** description that names 男性 (each id's first description
+   naming exactly one of 男性 / 女性, id order; descriptions whose text also occurs in the test split are left out,
+   19 of 5,847; train and test share no id). Seed 40,000 + id, under the degeneracy guard. A candidate is kept when
+   its mean F0 over voiced frames (Q2's measure) is below 165 Hz; the first 1,000 kept in id order are the pool.
+   Its reference latent is the codec latent of the whole take, as for the shared voices.
+3. Set R, reference-voice teachers. All 23,549 rows, each text file on its own as before. Even row i: shared voice
+   i mod 2,000 (as in round 1); odd row i: low voice (i // 2) mod 1,000. Seeds, five takes, 0.5 s, the reading check
+   and the drop rule are round 1's.
+4. Set C, caption teachers. The odd rows (11,774), no reference voice: the base reads the plain carrier from a
+   Coco-Nut train description (same selection and test exclusion as item 2, both genders: 3,502 male, 2,326
+   female), men and women in turn (odd row i: k = i // 2; male if k is even; description k // 2 of that gender,
+   cycled), seed 12,345 + i + 100,000 x take + 1,000,000. Same take, length, reading and drop rules. The manifest
+   row carries `caption` and no speaker, so the trainer conditions it on the caption alone: checked on the CPU, the
+   pinned dataset gives such a row `has_caption` true and `has_speaker` false (no other utterance is drawn as its
+   reference). An odd row thus has two teachers, one per set.
+5. The slow-teacher filter, unchanged, over R and C together. Training, unchanged (both configurations, with the
+   activation checkpointing of item 4 of the first amendment list above); the configurations already set
+   `use_caption_condition: true` with caption dropout 0.1, which now meets captioned rows. The LoRA's caption
+   key/value weights now get gradients, so the pilot check (c) "they stay zero" no longer applies to r2.
+6. Evaluation, unchanged in inputs, seeds, guard and rules: the checkpoint rule and grid, Q1, and Q2's pass rule
+   (165 Hz, N = 200, gender agreement no more than 5 points below the base and kana CER no more than 0.01 above,
+   on point estimates). The base arms of validation, Q1 and Q2 are round 1's clips (`val/base`, `q1/base`,
+   `q2/base`): their inputs, seeds, guard, code and environment are the same, so they are not made again. Declared
+   now as secondary numbers of Q2, reported and never used for the pass: gender agreement at 140, 150, 165, 180,
+   190, 200, 210 and 220 Hz with its difference from the base, and the threshold-free AUC (probability that a
+   女性-prompt clip has a higher mean F0 than a 男性-prompt clip). If the r2 full fine-tune fails Q2, no
+   encoder-frozen model is trained; the author decides.
+7. Not changed: the text set, the shared voices and their rows, the tag tokens and tag base, the training
+   configurations and steps, the evaluation sets, voices, seeds and guard, every pass and choice rule.
+8. Code. `RUN_NAME=r2` makes `run_all.sh` write the teachers, models and model arms under `r2/` with `r2_` logs and
+   read the base arms from the run directory; without it the stages are round 1's, except that the Q2 base arm, like
+   the validation and Q1 base arms already, is made only when it does not exist. The Coco-Nut selection rule is now
+   one function (`coconut_prompts.py`); Q2's 200 prompts are unchanged (checked against round 1's `prompts.json`).
+9. Trial (stage A, never reported; `results/r2/pilot.json`, `results/r2/voice_pool.json`; one job, 62 min).
+   Low voices: 2,528 male-description candidates tried (none failed the guard), 1,000 kept, 49 min; candidate F0
+   10/25/50/75/90th percentiles 133 / 152 / 173 / 208 / 263 Hz, kept 119 / 133 / 147 / 156 / 162 Hz, 8 to 10 s long.
+   Mini teachers (teachers_text_v4_new): R rows 0-199 kept 190 of 200 (shared 98, low 92), C odd rows of 0-399 kept
+   188 of 200; 1.3 and 1.2 s per row including model loading. Mean F0 of the decoded kept teachers (median, share
+   above 165 Hz): shared 375 Hz, 98%; low 153 Hz, 27%; caption 男性 153 Hz, 39%; caption 女性 271 Hz, 100%. The
+   slow-teacher filter kept 246 of 378, unevenly: shared 66 of 98, low 45 of 92, caption 男性 66 of 94, caption
+   女性 69 of 94 (the low voices speak more slowly; the filter is applied unchanged). Thirty training steps on these:
+   1,057 of the 1,920 rows that reached the model carried a caption; LoRA 1.26 s per step, peak reserved 7.1 GiB;
+   full fine-tune 1.50 s per step, peak reserved 16.3 GiB.
+10. Expected cost on the local GPU. Teachers: about 23,549 + 11,774 rows at 1.1 to 1.2 s, 11 to 12 h (two jobs,
+    split by `TEACHERS_MAX_SECONDS`). Training: LoRA about 1.4 h, full fine-tune about 2.1 h. Validation, Q1 and Q2
+    without the base arms: about 2 h. In all about 17 h. Extrapolated from the trial and round 1, the training set
+    after the filter would be about 21,000 rows (round 1: 15,178): about 7,700 shared-voice, 5,300 low-voice,
+    3,900 male-caption and 4,000 female-caption teachers.

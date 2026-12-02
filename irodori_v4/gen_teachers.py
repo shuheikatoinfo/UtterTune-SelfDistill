@@ -18,6 +18,18 @@ or the drop log are skipped, so an interrupted run continues where it stopped. W
 (unix time) a run stops after the row it is on once the deadline has passed, and exits with 75
 (EX_TEMPFAIL): the command is run again to continue, for a job whose time limit is shorter than
 the whole generation.
+
+Round 2 (DESIGN.md amendment of round 2) adds two plans; with neither option the run is round 1's.
+  --low-voices POOL.json   reference-voice teachers (set R): even rows keep shared voice i mod 2,000,
+                           odd rows take low voice (i // 2) mod L of the pool (make_low_voices.py).
+  --captions TRAIN.csv --captions-exclude TEST.csv
+                           caption teachers (set C): only the odd rows, no reference voice, the base
+                           reads the carrier from a Coco-Nut train description, men and women in turn
+                           (odd row i: k = i // 2, gender male if k is even, description k // 2 of that
+                           gender cycled), seed 12,345 + i + 100,000 x take + 1,000,000. The manifest
+                           row has `caption` and no speaker, so the trainer conditions on the caption
+                           alone (no other utterance is drawn as its reference).
+Everything else (takes, length, reading check, drop) is round 1's rule.
 """
 from __future__ import annotations
 
@@ -33,6 +45,7 @@ import torch
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "scripts" / "teachers"))
 
+from coconut_prompts import training_prompts
 from reading_check import Checker
 from synthesis import TagTTS
 
@@ -40,6 +53,7 @@ MIN_SECONDS = 0.5
 MAX_TAKES = 5
 SEED = 12345
 NUM_VOICES = 2000
+CAPTION_SEED_OFFSET = 1_000_000
 
 
 def read_jsonl(path: Path) -> list[dict]:
@@ -61,6 +75,13 @@ def read_jsonl(path: Path) -> list[dict]:
     return rows
 
 
+def caption_for_row(i: int, by_gender: dict[str, list[dict]]) -> dict:
+    """Odd row i's description: men and women in turn, each gender's list cycled."""
+    k = i // 2
+    prompts = by_gender["male" if k % 2 == 0 else "female"]
+    return prompts[(k // 2) % len(prompts)]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--text", type=Path, required=True, help="text-set JSONL (word, reading, plain, phon)")
@@ -68,7 +89,14 @@ def main() -> None:
     parser.add_argument("--out-dir", type=Path, required=True)
     parser.add_argument("--rows", default=None, help="start:stop:step slice of the text rows (default: all)")
     parser.add_argument("--deadline", type=float, default=None, help="unix time after which to stop at a row boundary")
+    parser.add_argument("--low-voices", type=Path, default=None, help="voice_pool.json of make_low_voices.py (set R)")
+    parser.add_argument("--captions", type=Path, default=None, help="Coco-Nut train.csv: caption teachers on odd rows (set C)")
+    parser.add_argument("--captions-exclude", type=Path, default=None, help="Coco-Nut test.csv, whose texts are left out")
     args = parser.parse_args()
+    if args.low_voices and args.captions:
+        parser.error("--low-voices and --captions make different teacher sets; run them separately")
+    if bool(args.captions) != bool(args.captions_exclude):
+        parser.error("--captions needs --captions-exclude (the Q2 prompts must stay unseen)")
 
     voices = sorted(args.voices.glob("bank_spk_*.pt"))[:NUM_VOICES]
     if len(voices) != NUM_VOICES:
@@ -77,6 +105,16 @@ def main() -> None:
     selected = range(len(rows))
     if args.rows:
         selected = selected[slice(*(int(x) if x else None for x in args.rows.split(":")))]
+    low_voices: list[Path] = []
+    if args.low_voices:
+        low_voices = [Path(v["latent_path"]) for v in json.loads(args.low_voices.read_text(encoding="utf-8"))["voices"]]
+        if not low_voices:
+            raise SystemExit(f"no voices in {args.low_voices}")
+    by_gender: dict[str, list[dict]] = {}
+    if args.captions:
+        selected = [i for i in selected if i % 2 == 1]
+        for p in training_prompts(args.captions, args.captions_exclude):
+            by_gender.setdefault(p["gender"], []).append(p)
 
     latent_dir = args.out_dir / "latents"
     latent_dir.mkdir(parents=True, exist_ok=True)
@@ -95,10 +133,17 @@ def main() -> None:
             if args.deadline is not None and time.time() > args.deadline:
                 stopped_early = True
                 break
-            row, voice = rows[i], voices[i % NUM_VOICES]
+            row = rows[i]
+            if by_gender:
+                prompt, voice, seed0 = caption_for_row(i, by_gender), None, SEED + i + CAPTION_SEED_OFFSET
+                condition = {"caption": prompt["caption"]}
+            else:
+                prompt, seed0 = None, SEED + i
+                voice = low_voices[(i // 2) % len(low_voices)] if low_voices and i % 2 == 1 else voices[i % NUM_VOICES]
+                condition = {"ref_latent": voice}
             fails = []
             for take in range(MAX_TAKES):
-                audio, sr = tts.synthesize(row["plain"], seed=SEED + i + 100000 * take, ref_latent=voice)
+                audio, sr = tts.synthesize(row["plain"], seed=seed0 + 100000 * take, **condition)
                 long_enough = audio.size >= int(MIN_SECONDS * sr)
                 heard, hyp = checker.heard(audio, sr, row["reading"]) if long_enough else (False, "")
                 if long_enough and heard:
@@ -113,10 +158,15 @@ def main() -> None:
                 latent = codec.encode_waveform(waveform, sr)[0].detach().cpu().contiguous()
             latent_path = latent_dir / f"{i:07d}.pt"
             torch.save(latent, latent_path)
+            if voice is None:
+                condition_fields = {"caption": prompt["caption"], "caption_gender": prompt["gender"],
+                                    "caption_source": f"coconut-train:{prompt['id']}:{prompt['slot']}"}
+            else:
+                kind = "low" if voice in low_voices else "shared"
+                condition_fields = {"speaker_id": f"{kind}:{voice.stem}", "ref_latent_path": str(voice.resolve())}
             manifest.write(json.dumps({
                 "row": i, "text": row["phon"], "latent_path": str(latent_path.resolve()),
-                "num_frames": int(latent.shape[0]), "speaker_id": f"shared:{voice.stem}",
-                "ref_latent_path": str(voice.resolve()), "original_text": row["plain"],
+                "num_frames": int(latent.shape[0]), **condition_fields, "original_text": row["plain"],
                 "target_surface": row["word"], "reading_accented": row["reading"], "take": take, "hyp": hyp,
             }, ensure_ascii=False) + "\n")
             manifest.flush()
@@ -129,7 +179,14 @@ def main() -> None:
     seconds_before = json.loads(earlier.read_text(encoding="utf-8")).get("seconds_total", 0) if earlier.exists() else 0
     provenance = {
         "rule": "first take of at most 5 that lasts >= 0.5 s and in which kana-whisper hears the target reading; "
-                "voice = shared voice (row mod 2000); seed 12345 + row + 100000 x take; no caption; no watermark",
+                + ("odd rows only; no reference; Coco-Nut train caption, men and women in turn; "
+                   "seed 12345 + row + 100000 x take + 1000000" if by_gender else
+                   ("voice = shared voice (row mod 2000) on even rows, low voice ((row // 2) mod L) on odd rows"
+                    if low_voices else "voice = shared voice (row mod 2000)")
+                   + "; seed 12345 + row + 100000 x take; no caption")
+                + "; no watermark",
+        "condition_counts": dict(Counter(r["speaker_id"].split(":")[0] if "speaker_id" in r else "caption" for r in kept)),
+        "low_voices": len(low_voices),
         "text": args.text.name, "rows": args.rows or "all", "kept": len(kept), "dropped": len(drops),
         "takes_hist": dict(sorted(Counter(str(r["take"] + 1) for r in kept).items())),
         "voices": NUM_VOICES, "seconds_this_run": round(time.time() - t0),

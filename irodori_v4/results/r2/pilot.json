@@ -1,0 +1,178 @@
+{
+ "note": "Round 2 stage A (DESIGN.md amendment 'round 2 (r2), before any r2 teacher'): trial only, never reported as a result. Teachers: teachers_text_v4_new, set R rows 0-199, set C odd rows of 0-399.",
+ "job_seconds": 3709,
+ "low_voices": {
+  "seconds": 2917,
+  "tried": 2528,
+  "kept": 1000,
+  "candidate_f0_q10_25_50_75_90": [
+   132.7,
+   151.8,
+   173.3,
+   208.4,
+   262.5
+  ],
+  "kept_f0_q10_25_50_75_90": [
+   118.7,
+   133.1,
+   147.4,
+   156.1,
+   161.9
+  ]
+ },
+ "teachers": {
+  "R": {
+   "rule": "first take of at most 5 that lasts >= 0.5 s and in which kana-whisper hears the target reading; voice = shared voice (row mod 2000) on even rows, low voice ((row // 2) mod L) on odd rows; seed 12345 + row + 100000 x take; no caption; no watermark",
+   "condition_counts": {
+    "shared": 98,
+    "low": 92
+   },
+   "low_voices": 1000,
+   "text": "teachers_text_v4_new.jsonl",
+   "rows": "0:200",
+   "kept": 190,
+   "dropped": 10,
+   "takes_hist": {
+    "1": 177,
+    "2": 8,
+    "3": 4,
+    "5": 1
+   },
+   "voices": 2000,
+   "seconds_this_run": 257,
+   "seconds_total": 257,
+   "complete": true
+  },
+  "C": {
+   "rule": "first take of at most 5 that lasts >= 0.5 s and in which kana-whisper hears the target reading; odd rows only; no reference; Coco-Nut train caption, men and women in turn; seed 12345 + row + 100000 x take + 1000000; no watermark",
+   "condition_counts": {
+    "caption": 188
+   },
+   "low_voices": 0,
+   "text": "teachers_text_v4_new.jsonl",
+   "rows": "0:400",
+   "kept": 188,
+   "dropped": 12,
+   "takes_hist": {
+    "1": 178,
+    "2": 4,
+    "3": 1,
+    "4": 1,
+    "5": 4
+   },
+   "voices": 2000,
+   "seconds_this_run": 248,
+   "seconds_total": 248,
+   "complete": true
+  }
+ },
+ "slow_teacher_filter": {
+  "backbone": "irodori",
+  "rule": "drop if seconds per plain character > 0.22 (section 16 item 2)",
+  "in": 378,
+  "kept": 246,
+  "dropped": 132,
+  "s_per_char_q10_50_90": {
+   "0.1": 0.179,
+   "0.5": 0.21,
+   "0.9": 0.254
+  },
+  "src": "$W/r2/trial/teachers/train_all.jsonl"
+ },
+ "rows_by_condition_before_and_after_filter": {
+  "shared": [
+   98,
+   66
+  ],
+  "low": [
+   92,
+   45
+  ],
+  "caption_male": [
+   94,
+   66
+  ],
+  "caption_female": [
+   94,
+   69
+  ]
+ },
+ "teacher_f0_hz_by_condition": {
+  "caption_female": {
+   "n": 94,
+   "q10_25_50_75_90": [
+    240.5,
+    254.9,
+    271.2,
+    355.7,
+    405.4
+   ],
+   "share_above_165": 1.0
+  },
+  "low": {
+   "n": 92,
+   "q10_25_50_75_90": [
+    113.6,
+    135.4,
+    152.9,
+    165.3,
+    181.5
+   ],
+   "share_above_165": 0.272
+  },
+  "shared": {
+   "n": 98,
+   "q10_25_50_75_90": [
+    272.8,
+    316.8,
+    375.2,
+    398.8,
+    417.8
+   ],
+   "share_above_165": 0.98
+  },
+  "caption_male": {
+   "n": 94,
+   "q10_25_50_75_90": [
+    121.8,
+    136.2,
+    152.7,
+    225.3,
+    251.3
+   ],
+   "share_above_165": 0.394
+  }
+ },
+ "training_probes_30_steps": {
+  "lora": {
+   "max_steps": 30,
+   "optimizer_calls": 30,
+   "gpu": "NVIDIA GeForce RTX 5090",
+   "gpu_total_mib": 32607,
+   "cap_mib": 22500.0,
+   "peak_allocated_mib": 6491,
+   "peak_reserved_mib": 7248,
+   "seconds_per_step_median": 1.256,
+   "seconds_per_step_mean": 1.854,
+   "wall_seconds": 89,
+   "rows_into_model": 1920,
+   "rows_with_caption_into_model": 1057,
+   "error": null
+  },
+  "full": {
+   "max_steps": 30,
+   "optimizer_calls": 60,
+   "gpu": "NVIDIA GeForce RTX 5090",
+   "gpu_total_mib": 32607,
+   "cap_mib": 22500.0,
+   "peak_allocated_mib": 15664,
+   "peak_reserved_mib": 16640,
+   "seconds_per_step_median": 1.497,
+   "seconds_per_step_mean": 2.154,
+   "wall_seconds": 109,
+   "rows_into_model": 1920,
+   "rows_with_caption_into_model": 1057,
+   "error": null
+  }
+ }
+}

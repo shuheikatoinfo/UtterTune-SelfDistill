@@ -9,7 +9,10 @@ kana CER (the guard's kana-whisper transcript of the kept take). Per model: the 
 redraw counts and, for every model but the base, the paired differences from the base with a
 bootstrap 95% interval over prompts (10,000 resamples, seed 20260901). Pass (DESIGN.md): gender
 agreement no more than 5 points below the base and kana CER no more than 0.01 above it, on the
-point estimates; the intervals are reported, not used. --skip-utmos leaves UTMOSv2 out (a probe that
+point estimates; the intervals are reported, not used. Secondary numbers, declared before round 2 and
+never used for the pass: gender agreement at each F0 threshold of SECONDARY_THRESHOLDS_HZ (and its
+difference from the base), and the threshold-free probability that a clip whose prompt names 女性 has
+a higher mean F0 than one whose prompt names 男性 (AUC, ties counted half). --skip-utmos leaves UTMOSv2 out (a probe that
 needs only the two pass measures; the key is then absent from the report).
 """
 from __future__ import annotations
@@ -26,6 +29,16 @@ F0_THRESHOLD_HZ = 165.0
 MAX_AGREEMENT_DROP = 0.05
 MAX_CER_RISE = 0.01
 N_BOOT, BOOT_SEED = 10000, 20260901
+SECONDARY_THRESHOLDS_HZ = (140, 150, 165, 180, 190, 200, 210, 220)
+
+
+def agreement_at(f0: np.ndarray, named_female: np.ndarray, threshold: float) -> float:
+    return float(((f0 > threshold) == named_female).mean())
+
+
+def female_above_male_auc(f0: np.ndarray, named_female: np.ndarray) -> float:
+    female, male = f0[named_female][:, None], f0[~named_female][None, :]
+    return float(((female > male) + 0.5 * (female == male)).mean())
 
 
 def paired_interval(diff: np.ndarray) -> list[float]:
@@ -48,6 +61,7 @@ def score_model(root: Path, label: str, prompts: list[dict], sentence: str, with
         "kana_cer": np.array([sentence_cer(records[p["k"]].get("hyp"), sentence) for p in prompts]),
         "takes": np.array([int(records[p["k"]]["takes"]) for p in prompts]),
         "exhausted": np.array([bool(records[p["k"]].get("final_reason")) for p in prompts]),
+        "named_female": named_female,
     }
 
 
@@ -70,6 +84,7 @@ def main() -> None:
         "n_prompts": len(prompts), "sentence": sentence, "f0_threshold_hz": F0_THRESHOLD_HZ,
         "utmosv2_seeds": None if args.skip_utmos else list(UTMOS_SEEDS), "bootstrap": {"resamples": N_BOOT, "seed": BOOT_SEED},
         "pass_rule": "gender agreement >= base - 0.05 and kana CER <= base + 0.01 (point estimates)",
+        "secondary": "agreement at other F0 thresholds and a threshold-free AUC; reported, never used for the pass",
         "models": {},
     }
     for label, s in scores.items():
@@ -85,6 +100,15 @@ def main() -> None:
                 np.nanmean(s["gender_agreement"]) >= base_means["gender_agreement"] - MAX_AGREEMENT_DROP
                 and np.nanmean(s["kana_cer"]) <= base_means["kana_cer"] + MAX_CER_RISE
             )
+        entry["secondary"] = {
+            "agreement_by_threshold_hz": {str(t): round(agreement_at(s["f0_hz"], s["named_female"], t), 4) for t in SECONDARY_THRESHOLDS_HZ},
+            "auc_female_f0_above_male": round(female_above_male_auc(s["f0_hz"], s["named_female"]), 4),
+        }
+        if label != base_label:
+            entry["secondary"]["agreement_difference_from_base_by_threshold_hz"] = {
+                str(t): round(agreement_at(s["f0_hz"], s["named_female"], t) - agreement_at(base["f0_hz"], base["named_female"], t), 4)
+                for t in SECONDARY_THRESHOLDS_HZ
+            }
         entry["per_prompt"] = [
             {"k": p["k"], "id": p["id"], "gender": p["gender"], **{m: round(float(s[m][j]), 4) for m in ("f0_hz", *metrics)}, "takes": int(s["takes"][j])}
             for j, p in enumerate(prompts)

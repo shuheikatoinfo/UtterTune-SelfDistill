@@ -3,8 +3,8 @@
 
     python synthesize_captions.py --coconut-test COCO_NUT/test.csv --label base|lora|full [--model MODEL] --out O
 
-Prompts: for each id of the Coco-Nut test split in id order, the first of its five descriptions that
-names exactly one of 男性 / 女性 (as substrings); ids with none are skipped; the first 200 such ids.
+Prompts: the first 200 of the Coco-Nut test split by coconut_prompts.gendered_prompts (in id order,
+each id's first description naming exactly one of 男性 / 女性).
 Each prompt k reads NEUTRAL_SENTENCE with seed 7000 + k under the degeneracy guard (redraws counted,
 as in every other arm). Every model gets identical inputs.
 
@@ -14,34 +14,24 @@ O/<label>/guard_takes.json. Scoring: score_captions.py.
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 from pathlib import Path
 
 import soundfile as sf
 
+from coconut_prompts import gendered_prompts
 from synthesis import TagTTS, kana_whisper_transcriber
 
 NEUTRAL_SENTENCE = "今日は天気が良かったので、近くの公園まで散歩に行きました。"
 N_PROMPTS = 200
 SEED_BASE = 7000
-GENDER_WORDS = {"男性": "male", "女性": "female"}
 
 
 def select_prompts(test_csv: Path) -> list[dict]:
-    with test_csv.open(encoding="utf-8") as f:
-        rows = sorted(csv.DictReader(f), key=lambda r: r["id"])
-    selected = []
-    for row in rows:
-        for slot in range(1, 6):
-            text = row[f"characteristics_prompt_{slot}"]
-            named = [g for word, g in GENDER_WORDS.items() if word in text]
-            if len(named) == 1:
-                selected.append({"k": len(selected), "id": row["id"], "slot": slot, "caption": text, "gender": named[0]})
-                break
-        if len(selected) == N_PROMPTS:
-            return selected
-    raise ValueError(f"only {len(selected)} prompts qualify in {test_csv}")
+    prompts = gendered_prompts(test_csv)[:N_PROMPTS]
+    if len(prompts) < N_PROMPTS:
+        raise ValueError(f"only {len(prompts)} prompts qualify in {test_csv}")
+    return [{"k": k, **p} for k, p in enumerate(prompts)]
 
 
 def main() -> None:
