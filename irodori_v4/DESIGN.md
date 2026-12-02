@@ -190,3 +190,21 @@ criteria) was changed; what differs from the plan is listed here.
    encoder-frozen third model would be trained; it was not started, since the instruction for this
    run keeps the work at two models and leaves that decision to the author. The LoRA also fails although its
    caption key/value weights are exactly zero in the pilot (c); the cause is not examined here.
+10. Investigation of the Q2 result (read-only analyses and one short probe; no training, no change of any
+    reported number; files `results/q2_probe.json`, `results/investigation_q2.json`; tooling `probe_q2.sh`,
+    `teacher_voice_f0.py`, and `--skip-utmos` in `score_captions.py`).
+    - Weights. In the LoRA at 4,000 steps the caption key/value LoRA B matrices are exactly zero. The LoRA does move
+      the shared joint attention (wq, wk, wv, wo, gate: 2.6 to 4.4% relative change of the effective weights) and
+      the duration predictor (4.5 to 6.1%, its null caption vector 4.5%). In the full fine-tune at 1,000 steps the
+      caption-only weights (caption encoder, caption key/value) changed by 0.01 to 0.05%, the rest by 0.1 to 2%.
+    - Voices. 99.0% of the 2,000 shared voices have a mean F0 above the Q2 threshold (165 Hz), median 376 Hz; the
+      15,178 training rows use 1,743 of them, 98.8% above, median 376 Hz. The 42 evaluation reference voices have a
+      median 189 Hz, 62% above. Decoded teachers (240 sampled kept rows): median 356 Hz, 98.3% above 165 Hz. The models'
+      Q2 outputs rise: median 186 Hz (base), 269 Hz (LoRA), 323 Hz (full).
+    - Probe, Q2's 200 prompts and inputs, base clips of the Q2 run as the pairing: the tag-token base with no
+      training gives exactly the base's numbers (gender agreement 0.725, rate 6.42, CER 0.0003, every clip's F0 equal),
+      so adding the two tag rows changes nothing by itself; the LoRA at 500 steps already gives gender agreement 0.480
+      (-24.5 points, interval -0.315 to -0.175), 7.13 morae per second (+0.71) and CER 0.0000; male-prompt agreement
+      0.181, mean F0 of male-prompt clips 217 Hz (base 172 Hz). Whether the shift comes from the high-pitched
+      reference voices of every teacher (the voices and the no-caption data are both fixed by this design) or from the
+      absence of captions in training, or both, is not separated by these runs.

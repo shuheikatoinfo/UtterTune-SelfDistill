@@ -1,0 +1,6088 @@
+{
+ "n_prompts": 200,
+ "sentence": "今日は天気が良かったので、近くの公園まで散歩に行きました。",
+ "f0_threshold_hz": 165.0,
+ "utmosv2_seeds": null,
+ "bootstrap": {
+  "resamples": 10000,
+  "seed": 20260901
+ },
+ "pass_rule": "gender agreement >= base - 0.05 and kana CER <= base + 0.01 (point estimates)",
+ "models": {
+  "base": {
+   "gender_agreement": 0.725,
+   "morae_per_second": 6.4211,
+   "kana_cer": 0.0003,
+   "redrawn": 0,
+   "exhausted": 0,
+   "per_prompt": [
+    {
+     "k": 0,
+     "id": "0015",
+     "gender": "male",
+     "f0_hz": 149.8522,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.25,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 1,
+     "id": "0016",
+     "gender": "male",
+     "f0_hz": 149.2248,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4103,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 2,
+     "id": "0017",
+     "gender": "male",
+     "f0_hz": 159.5316,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.4074,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 3,
+     "id": "0018",
+     "gender": "male",
+     "f0_hz": 148.4093,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8493,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 4,
+     "id": "0019",
+     "gender": "male",
+     "f0_hz": 153.817,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.2893,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 5,
+     "id": "0020",
+     "gender": "male",
+     "f0_hz": 152.5494,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.3291,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 6,
+     "id": "0021",
+     "gender": "male",
+     "f0_hz": 153.4099,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.7797,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 7,
+     "id": "0022",
+     "gender": "female",
+     "f0_hz": 265.5926,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4935,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 8,
+     "id": "0023",
+     "gender": "male",
+     "f0_hz": 155.1344,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4103,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 9,
+     "id": "0024",
+     "gender": "male",
+     "f0_hz": 215.576,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.2992,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 10,
+     "id": "0025",
+     "gender": "male",
+     "f0_hz": 167.2368,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.8966,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 11,
+     "id": "0039",
+     "gender": "male",
+     "f0_hz": 144.4954,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.1429,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 12,
+     "id": "0040",
+     "gender": "male",
+     "f0_hz": 188.5863,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.0922,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 13,
+     "id": "0041",
+     "gender": "male",
+     "f0_hz": 163.0416,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.135,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 14,
+     "id": "0042",
+     "gender": "male",
+     "f0_hz": 261.0634,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.4103,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 15,
+     "id": "0043",
+     "gender": "male",
+     "f0_hz": 146.1167,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.6667,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 16,
+     "id": "0044",
+     "gender": "male",
+     "f0_hz": 156.7579,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.6667,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 17,
+     "id": "0045",
+     "gender": "male",
+     "f0_hz": 165.9777,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.6667,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 18,
+     "id": "0046",
+     "gender": "male",
+     "f0_hz": 172.7475,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.6667,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 19,
+     "id": "0047",
+     "gender": "male",
+     "f0_hz": 137.1442,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.9259,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 20,
+     "id": "0048",
+     "gender": "male",
+     "f0_hz": 143.1164,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.25,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 21,
+     "id": "0049",
+     "gender": "male",
+     "f0_hz": 208.8194,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.0796,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 22,
+     "id": "0050",
+     "gender": "male",
+     "f0_hz": 202.3672,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.8376,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 23,
+     "id": "0051",
+     "gender": "male",
+     "f0_hz": 150.5046,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 24,
+     "id": "0052",
+     "gender": "male",
+     "f0_hz": 159.0781,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.6667,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 25,
+     "id": "0053",
+     "gender": "male",
+     "f0_hz": 163.9335,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.3694,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 26,
+     "id": "0054",
+     "gender": "male",
+     "f0_hz": 158.6302,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.2112,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 27,
+     "id": "0055",
+     "gender": "male",
+     "f0_hz": 148.1043,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.5574,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 28,
+     "id": "0056",
+     "gender": "male",
+     "f0_hz": 133.528,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.1538,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 29,
+     "id": "0226",
+     "gender": "male",
+     "f0_hz": 170.9993,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.8493,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 30,
+     "id": "0227",
+     "gender": "female",
+     "f0_hz": 264.941,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.9444,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 31,
+     "id": "0228",
+     "gender": "female",
+     "f0_hz": 217.17,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.135,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 32,
+     "id": "0230",
+     "gender": "female",
+     "f0_hz": 266.2073,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.25,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 33,
+     "id": "0231",
+     "gender": "male",
+     "f0_hz": 168.4526,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.4516,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 34,
+     "id": "0232",
+     "gender": "female",
+     "f0_hz": 275.6343,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.993,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 35,
+     "id": "0233",
+     "gender": "female",
+     "f0_hz": 261.7903,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8493,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 36,
+     "id": "0234",
+     "gender": "male",
+     "f0_hz": 149.7848,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.5041,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 37,
+     "id": "0235",
+     "gender": "male",
+     "f0_hz": 166.8649,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.5789,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 38,
+     "id": "0236",
+     "gender": "male",
+     "f0_hz": 151.3913,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.2112,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 39,
+     "id": "0237",
+     "gender": "male",
+     "f0_hz": 162.1623,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.0423,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 40,
+     "id": "0238",
+     "gender": "male",
+     "f0_hz": 149.0802,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.8824,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 41,
+     "id": "0239",
+     "gender": "female",
+     "f0_hz": 264.9797,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8493,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 42,
+     "id": "0240",
+     "gender": "male",
+     "f0_hz": 139.8255,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.9565,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 43,
+     "id": "0241",
+     "gender": "female",
+     "f0_hz": 258.6073,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.2893,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 44,
+     "id": "0445",
+     "gender": "male",
+     "f0_hz": 147.595,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4516,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 45,
+     "id": "0446",
+     "gender": "male",
+     "f0_hz": 143.221,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.2893,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 46,
+     "id": "0447",
+     "gender": "male",
+     "f0_hz": 168.5969,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.2112,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 47,
+     "id": "0448",
+     "gender": "male",
+     "f0_hz": 144.388,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.988,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 48,
+     "id": "0449",
+     "gender": "male",
+     "f0_hz": 170.7802,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.25,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 49,
+     "id": "0450",
+     "gender": "female",
+     "f0_hz": 244.6387,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.135,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 50,
+     "id": "0451",
+     "gender": "male",
+     "f0_hz": 143.238,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.9259,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 51,
+     "id": "0452",
+     "gender": "male",
+     "f0_hz": 245.8313,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.0606,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 52,
+     "id": "0453",
+     "gender": "female",
+     "f0_hz": 243.4725,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.8824,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 53,
+     "id": "0454",
+     "gender": "male",
+     "f0_hz": 124.223,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.2016,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 54,
+     "id": "0455",
+     "gender": "female",
+     "f0_hz": 237.8447,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.7143,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 55,
+     "id": "0456",
+     "gender": "male",
+     "f0_hz": 141.3336,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.6667,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 56,
+     "id": "0457",
+     "gender": "male",
+     "f0_hz": 174.4662,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.1429,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 57,
+     "id": "0458",
+     "gender": "male",
+     "f0_hz": 158.5431,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.1069,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 58,
+     "id": "0459",
+     "gender": "male",
+     "f0_hz": 149.2424,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.5866,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 59,
+     "id": "0460",
+     "gender": "male",
+     "f0_hz": 320.2894,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.3492,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 60,
+     "id": "0461",
+     "gender": "male",
+     "f0_hz": 167.4696,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.4516,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 61,
+     "id": "0462",
+     "gender": "male",
+     "f0_hz": 147.1971,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.3694,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 62,
+     "id": "0463",
+     "gender": "male",
+     "f0_hz": 158.4614,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.2893,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 63,
+     "id": "0464",
+     "gender": "male",
+     "f0_hz": 144.5236,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.25,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 64,
+     "id": "0465",
+     "gender": "male",
+     "f0_hz": 193.7784,
+     "gender_agreement": 0.0,
+     "morae_per_second": 5.8394,
+     "kana_cer": 0.0303,
+     "takes": 1
+    },
+    {
+     "k": 65,
+     "id": "0466",
+     "gender": "male",
+     "f0_hz": 176.1533,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.5359,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 66,
+     "id": "0467",
+     "gender": "male",
+     "f0_hz": 187.4445,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.8966,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 67,
+     "id": "0468",
+     "gender": "male",
+     "f0_hz": 168.0276,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.25,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 68,
+     "id": "0469",
+     "gender": "male",
+     "f0_hz": 169.6076,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.6667,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 69,
+     "id": "0470",
+     "gender": "male",
+     "f0_hz": 185.5202,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.0976,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 70,
+     "id": "0471",
+     "gender": "male",
+     "f0_hz": 162.1147,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.0241,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 71,
+     "id": "0472",
+     "gender": "male",
+     "f0_hz": 261.7238,
+     "gender_agreement": 0.0,
+     "morae_per_second": 5.4795,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 72,
+     "id": "0473",
+     "gender": "male",
+     "f0_hz": 194.9126,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.7227,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 73,
+     "id": "0474",
+     "gender": "male",
+     "f0_hz": 146.1695,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.5359,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 74,
+     "id": "0475",
+     "gender": "male",
+     "f0_hz": 193.9484,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.8966,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 75,
+     "id": "0476",
+     "gender": "male",
+     "f0_hz": 180.7099,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.1069,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 76,
+     "id": "0514",
+     "gender": "female",
+     "f0_hz": 212.9294,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.0314,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 77,
+     "id": "0515",
+     "gender": "female",
+     "f0_hz": 272.5825,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4935,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 78,
+     "id": "0516",
+     "gender": "male",
+     "f0_hz": 158.3731,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.3291,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 79,
+     "id": "0517",
+     "gender": "male",
+     "f0_hz": 245.6904,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.8027,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 80,
+     "id": "0521",
+     "gender": "male",
+     "f0_hz": 189.9866,
+     "gender_agreement": 0.0,
+     "morae_per_second": 5.988,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 81,
+     "id": "0522",
+     "gender": "male",
+     "f0_hz": 179.146,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.1429,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 82,
+     "id": "0525",
+     "gender": "male",
+     "f0_hz": 116.5415,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.2072,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 83,
+     "id": "0526",
+     "gender": "male",
+     "f0_hz": 185.9469,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.8027,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 84,
+     "id": "0528",
+     "gender": "male",
+     "f0_hz": 179.5546,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.993,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 85,
+     "id": "0529",
+     "gender": "male",
+     "f0_hz": 330.3023,
+     "gender_agreement": 0.0,
+     "morae_per_second": 5.298,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 86,
+     "id": "0531",
+     "gender": "male",
+     "f0_hz": 164.6305,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8966,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 87,
+     "id": "0938",
+     "gender": "male",
+     "f0_hz": 140.4528,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.8824,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 88,
+     "id": "0939",
+     "gender": "male",
+     "f0_hz": 121.0784,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 89,
+     "id": "0940",
+     "gender": "male",
+     "f0_hz": 164.2968,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8493,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 90,
+     "id": "0941",
+     "gender": "male",
+     "f0_hz": 149.4192,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.3291,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 91,
+     "id": "0942",
+     "gender": "male",
+     "f0_hz": 145.7321,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.1069,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 92,
+     "id": "0943",
+     "gender": "male",
+     "f0_hz": 145.5577,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8376,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 93,
+     "id": "0944",
+     "gender": "male",
+     "f0_hz": 222.3897,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.25,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 94,
+     "id": "0945",
+     "gender": "male",
+     "f0_hz": 167.9333,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.6225,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 95,
+     "id": "0946",
+     "gender": "male",
+     "f0_hz": 164.5479,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.0922,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 96,
+     "id": "0947",
+     "gender": "male",
+     "f0_hz": 201.1597,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.7227,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 97,
+     "id": "0948",
+     "gender": "male",
+     "f0_hz": 122.8784,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4935,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 98,
+     "id": "1455",
+     "gender": "male",
+     "f0_hz": 176.4651,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.7568,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 99,
+     "id": "1456",
+     "gender": "male",
+     "f0_hz": 138.7571,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.6225,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 100,
+     "id": "1457",
+     "gender": "male",
+     "f0_hz": 283.175,
+     "gender_agreement": 0.0,
+     "morae_per_second": 5.7143,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 101,
+     "id": "1458",
+     "gender": "male",
+     "f0_hz": 125.4815,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.2992,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 102,
+     "id": "1459",
+     "gender": "male",
+     "f0_hz": 167.6454,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.25,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 103,
+     "id": "1462",
+     "gender": "male",
+     "f0_hz": 159.1971,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.1429,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 104,
+     "id": "1464",
+     "gender": "male",
+     "f0_hz": 156.9393,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8027,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 105,
+     "id": "1465",
+     "gender": "male",
+     "f0_hz": 95.5982,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.7971,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 106,
+     "id": "1466",
+     "gender": "male",
+     "f0_hz": 170.9066,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.25,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 107,
+     "id": "1468",
+     "gender": "male",
+     "f0_hz": 169.6676,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.4103,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 108,
+     "id": "1469",
+     "gender": "male",
+     "f0_hz": 191.3598,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.7568,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 109,
+     "id": "1470",
+     "gender": "male",
+     "f0_hz": 155.9917,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8966,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 110,
+     "id": "1471",
+     "gender": "female",
+     "f0_hz": 256.5796,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.6667,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 111,
+     "id": "1472",
+     "gender": "female",
+     "f0_hz": 257.5266,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.7568,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 112,
+     "id": "1473",
+     "gender": "male",
+     "f0_hz": 153.1045,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.5359,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 113,
+     "id": "1555",
+     "gender": "male",
+     "f0_hz": 466.7915,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.0606,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 114,
+     "id": "1557",
+     "gender": "male",
+     "f0_hz": 139.9895,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.2992,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 115,
+     "id": "1558",
+     "gender": "male",
+     "f0_hz": 126.2656,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.25,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 116,
+     "id": "1561",
+     "gender": "male",
+     "f0_hz": 134.1601,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.015,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 117,
+     "id": "1563",
+     "gender": "male",
+     "f0_hz": 180.6228,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.3291,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 118,
+     "id": "1564",
+     "gender": "male",
+     "f0_hz": 169.3531,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.6225,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 119,
+     "id": "1734",
+     "gender": "female",
+     "f0_hz": 261.346,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.6225,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 120,
+     "id": "1735",
+     "gender": "female",
+     "f0_hz": 232.6403,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.1728,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 121,
+     "id": "1736",
+     "gender": "female",
+     "f0_hz": 256.3486,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4516,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 122,
+     "id": "1737",
+     "gender": "female",
+     "f0_hz": 250.667,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4935,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 123,
+     "id": "1738",
+     "gender": "female",
+     "f0_hz": 244.5272,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.7471,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 124,
+     "id": "1739",
+     "gender": "female",
+     "f0_hz": 264.832,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.3291,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 125,
+     "id": "1740",
+     "gender": "female",
+     "f0_hz": 238.3448,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.988,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 126,
+     "id": "1741",
+     "gender": "female",
+     "f0_hz": 271.8892,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.5359,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 127,
+     "id": "1742",
+     "gender": "female",
+     "f0_hz": 267.0282,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.9172,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 128,
+     "id": "1743",
+     "gender": "female",
+     "f0_hz": 269.2446,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4516,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 129,
+     "id": "1744",
+     "gender": "female",
+     "f0_hz": 246.8361,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.5866,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 130,
+     "id": "1745",
+     "gender": "female",
+     "f0_hz": 265.4835,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4103,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 131,
+     "id": "1746",
+     "gender": "female",
+     "f0_hz": 263.3268,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.0423,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 132,
+     "id": "1747",
+     "gender": "female",
+     "f0_hz": 263.5889,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.5789,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 133,
+     "id": "1748",
+     "gender": "female",
+     "f0_hz": 391.3356,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.3763,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 134,
+     "id": "1749",
+     "gender": "female",
+     "f0_hz": 256.2654,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.9444,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 135,
+     "id": "1750",
+     "gender": "female",
+     "f0_hz": 270.035,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.5789,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 136,
+     "id": "1784",
+     "gender": "female",
+     "f0_hz": 261.3134,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8966,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 137,
+     "id": "1785",
+     "gender": "female",
+     "f0_hz": 268.3802,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4516,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 138,
+     "id": "1786",
+     "gender": "female",
+     "f0_hz": 260.3529,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.6225,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 139,
+     "id": "1787",
+     "gender": "female",
+     "f0_hz": 273.7217,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.3492,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 140,
+     "id": "1788",
+     "gender": "female",
+     "f0_hz": 265.6551,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.9444,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 141,
+     "id": "1789",
+     "gender": "female",
+     "f0_hz": 256.5043,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4516,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 142,
+     "id": "1790",
+     "gender": "female",
+     "f0_hz": 270.1589,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.9444,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 143,
+     "id": "1791",
+     "gender": "female",
+     "f0_hz": 266.328,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.7568,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 144,
+     "id": "1792",
+     "gender": "female",
+     "f0_hz": 234.7154,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.1728,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 145,
+     "id": "1793",
+     "gender": "female",
+     "f0_hz": 272.1616,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8376,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 146,
+     "id": "1868",
+     "gender": "male",
+     "f0_hz": 156.6124,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.1728,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 147,
+     "id": "1869",
+     "gender": "male",
+     "f0_hz": 146.2128,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.5789,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 148,
+     "id": "1870",
+     "gender": "male",
+     "f0_hz": 209.6517,
+     "gender_agreement": 0.0,
+     "morae_per_second": 5.7971,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 149,
+     "id": "1871",
+     "gender": "male",
+     "f0_hz": 135.9816,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.5556,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 150,
+     "id": "1872",
+     "gender": "male",
+     "f0_hz": 264.7482,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.0241,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 151,
+     "id": "1874",
+     "gender": "male",
+     "f0_hz": 160.2121,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.848,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 152,
+     "id": "1875",
+     "gender": "male",
+     "f0_hz": 225.932,
+     "gender_agreement": 0.0,
+     "morae_per_second": 5.7471,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 153,
+     "id": "1876",
+     "gender": "male",
+     "f0_hz": 218.26,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.6225,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 154,
+     "id": "1878",
+     "gender": "male",
+     "f0_hz": 189.1558,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.1728,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 155,
+     "id": "1879",
+     "gender": "male",
+     "f0_hz": 222.6774,
+     "gender_agreement": 0.0,
+     "morae_per_second": 5.9172,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 156,
+     "id": "1880",
+     "gender": "female",
+     "f0_hz": 265.76,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.6225,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 157,
+     "id": "1881",
+     "gender": "female",
+     "f0_hz": 266.1723,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4516,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 158,
+     "id": "1882",
+     "gender": "female",
+     "f0_hz": 263.3699,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8966,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 159,
+     "id": "1884",
+     "gender": "female",
+     "f0_hz": 288.2473,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.5041,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 160,
+     "id": "1885",
+     "gender": "female",
+     "f0_hz": 254.9915,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.5359,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 161,
+     "id": "1886",
+     "gender": "female",
+     "f0_hz": 259.4138,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.8824,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 162,
+     "id": "1887",
+     "gender": "female",
+     "f0_hz": 374.9176,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.2112,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 163,
+     "id": "1888",
+     "gender": "female",
+     "f0_hz": 258.6856,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.2893,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 164,
+     "id": "1889",
+     "gender": "female",
+     "f0_hz": 258.7394,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.2893,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 165,
+     "id": "1890",
+     "gender": "female",
+     "f0_hz": 265.7372,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.9565,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 166,
+     "id": "1891",
+     "gender": "female",
+     "f0_hz": 258.4864,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.6667,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 167,
+     "id": "1899",
+     "gender": "female",
+     "f0_hz": 257.2061,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.9444,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 168,
+     "id": "1900",
+     "gender": "female",
+     "f0_hz": 260.0624,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4103,
+     "kana_cer": 0.0303,
+     "takes": 1
+    },
+    {
+     "k": 169,
+     "id": "1901",
+     "gender": "female",
+     "f0_hz": 265.4458,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.7114,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 170,
+     "id": "1903",
+     "gender": "female",
+     "f0_hz": 256.5233,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.7568,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 171,
+     "id": "1904",
+     "gender": "female",
+     "f0_hz": 253.3069,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4103,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 172,
+     "id": "1905",
+     "gender": "female",
+     "f0_hz": 247.4065,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4103,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 173,
+     "id": "1906",
+     "gender": "female",
+     "f0_hz": 261.6246,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.6667,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 174,
+     "id": "1907",
+     "gender": "female",
+     "f0_hz": 262.2352,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.993,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 175,
+     "id": "1908",
+     "gender": "female",
+     "f0_hz": 266.3473,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8027,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 176,
+     "id": "1909",
+     "gender": "female",
+     "f0_hz": 263.1537,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.988,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 177,
+     "id": "1910",
+     "gender": "female",
+     "f0_hz": 283.9041,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.7114,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 178,
+     "id": "1911",
+     "gender": "female",
+     "f0_hz": 263.599,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.7568,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 179,
+     "id": "1912",
+     "gender": "female",
+     "f0_hz": 270.4422,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.7114,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 180,
+     "id": "1913",
+     "gender": "female",
+     "f0_hz": 246.1554,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.0976,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 181,
+     "id": "1970",
+     "gender": "female",
+     "f0_hz": 270.762,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4516,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 182,
+     "id": "1971",
+     "gender": "female",
+     "f0_hz": 254.0062,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.25,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 183,
+     "id": "1972",
+     "gender": "male",
+     "f0_hz": 169.4036,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.2112,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 184,
+     "id": "1973",
+     "gender": "male",
+     "f0_hz": 170.5368,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.4103,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 185,
+     "id": "1974",
+     "gender": "male",
+     "f0_hz": 156.2412,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.7227,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 186,
+     "id": "1975",
+     "gender": "female",
+     "f0_hz": 245.9653,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.9259,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 187,
+     "id": "1976",
+     "gender": "female",
+     "f0_hz": 253.9722,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.9701,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 188,
+     "id": "1977",
+     "gender": "male",
+     "f0_hz": 145.4173,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.848,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 189,
+     "id": "1978",
+     "gender": "male",
+     "f0_hz": 290.099,
+     "gender_agreement": 0.0,
+     "morae_per_second": 5.8824,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 190,
+     "id": "1979",
+     "gender": "female",
+     "f0_hz": 276.2119,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.6225,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 191,
+     "id": "1980",
+     "gender": "male",
+     "f0_hz": 139.7317,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.0976,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 192,
+     "id": "1981",
+     "gender": "male",
+     "f0_hz": 183.1396,
+     "gender_agreement": 0.0,
+     "morae_per_second": 5.814,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 193,
+     "id": "1982",
+     "gender": "male",
+     "f0_hz": 158.8954,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.6667,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 194,
+     "id": "1983",
+     "gender": "female",
+     "f0_hz": 268.666,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8027,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 195,
+     "id": "2015",
+     "gender": "male",
+     "f0_hz": 160.438,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4103,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 196,
+     "id": "2016",
+     "gender": "male",
+     "f0_hz": 145.5658,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.135,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 197,
+     "id": "2017",
+     "gender": "male",
+     "f0_hz": 140.1427,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.5574,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 198,
+     "id": "2018",
+     "gender": "male",
+     "f0_hz": 136.818,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.3291,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 199,
+     "id": "2019",
+     "gender": "male",
+     "f0_hz": 155.6996,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.0606,
+     "kana_cer": 0.0,
+     "takes": 1
+    }
+   ]
+  },
+  "tag_base": {
+   "gender_agreement": 0.725,
+   "morae_per_second": 6.4211,
+   "kana_cer": 0.0003,
+   "redrawn": 0,
+   "exhausted": 0,
+   "difference_from_base": {
+    "gender_agreement": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "morae_per_second": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "kana_cer": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "passes": true,
+   "per_prompt": [
+    {
+     "k": 0,
+     "id": "0015",
+     "gender": "male",
+     "f0_hz": 149.8522,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.25,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 1,
+     "id": "0016",
+     "gender": "male",
+     "f0_hz": 149.2248,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4103,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 2,
+     "id": "0017",
+     "gender": "male",
+     "f0_hz": 159.5316,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.4074,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 3,
+     "id": "0018",
+     "gender": "male",
+     "f0_hz": 148.4093,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8493,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 4,
+     "id": "0019",
+     "gender": "male",
+     "f0_hz": 153.817,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.2893,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 5,
+     "id": "0020",
+     "gender": "male",
+     "f0_hz": 152.5494,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.3291,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 6,
+     "id": "0021",
+     "gender": "male",
+     "f0_hz": 153.4099,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.7797,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 7,
+     "id": "0022",
+     "gender": "female",
+     "f0_hz": 265.5926,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4935,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 8,
+     "id": "0023",
+     "gender": "male",
+     "f0_hz": 155.1344,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4103,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 9,
+     "id": "0024",
+     "gender": "male",
+     "f0_hz": 215.576,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.2992,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 10,
+     "id": "0025",
+     "gender": "male",
+     "f0_hz": 167.2368,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.8966,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 11,
+     "id": "0039",
+     "gender": "male",
+     "f0_hz": 144.4954,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.1429,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 12,
+     "id": "0040",
+     "gender": "male",
+     "f0_hz": 188.5863,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.0922,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 13,
+     "id": "0041",
+     "gender": "male",
+     "f0_hz": 163.0416,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.135,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 14,
+     "id": "0042",
+     "gender": "male",
+     "f0_hz": 261.0634,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.4103,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 15,
+     "id": "0043",
+     "gender": "male",
+     "f0_hz": 146.1167,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.6667,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 16,
+     "id": "0044",
+     "gender": "male",
+     "f0_hz": 156.7579,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.6667,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 17,
+     "id": "0045",
+     "gender": "male",
+     "f0_hz": 165.9777,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.6667,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 18,
+     "id": "0046",
+     "gender": "male",
+     "f0_hz": 172.7475,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.6667,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 19,
+     "id": "0047",
+     "gender": "male",
+     "f0_hz": 137.1442,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.9259,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 20,
+     "id": "0048",
+     "gender": "male",
+     "f0_hz": 143.1164,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.25,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 21,
+     "id": "0049",
+     "gender": "male",
+     "f0_hz": 208.8194,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.0796,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 22,
+     "id": "0050",
+     "gender": "male",
+     "f0_hz": 202.3672,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.8376,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 23,
+     "id": "0051",
+     "gender": "male",
+     "f0_hz": 150.5046,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 24,
+     "id": "0052",
+     "gender": "male",
+     "f0_hz": 159.0781,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.6667,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 25,
+     "id": "0053",
+     "gender": "male",
+     "f0_hz": 163.9335,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.3694,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 26,
+     "id": "0054",
+     "gender": "male",
+     "f0_hz": 158.6302,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.2112,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 27,
+     "id": "0055",
+     "gender": "male",
+     "f0_hz": 148.1043,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.5574,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 28,
+     "id": "0056",
+     "gender": "male",
+     "f0_hz": 133.528,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.1538,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 29,
+     "id": "0226",
+     "gender": "male",
+     "f0_hz": 170.9993,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.8493,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 30,
+     "id": "0227",
+     "gender": "female",
+     "f0_hz": 264.941,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.9444,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 31,
+     "id": "0228",
+     "gender": "female",
+     "f0_hz": 217.17,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.135,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 32,
+     "id": "0230",
+     "gender": "female",
+     "f0_hz": 266.2073,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.25,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 33,
+     "id": "0231",
+     "gender": "male",
+     "f0_hz": 168.4526,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.4516,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 34,
+     "id": "0232",
+     "gender": "female",
+     "f0_hz": 275.6343,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.993,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 35,
+     "id": "0233",
+     "gender": "female",
+     "f0_hz": 261.7903,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8493,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 36,
+     "id": "0234",
+     "gender": "male",
+     "f0_hz": 149.7848,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.5041,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 37,
+     "id": "0235",
+     "gender": "male",
+     "f0_hz": 166.8649,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.5789,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 38,
+     "id": "0236",
+     "gender": "male",
+     "f0_hz": 151.3913,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.2112,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 39,
+     "id": "0237",
+     "gender": "male",
+     "f0_hz": 162.1623,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.0423,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 40,
+     "id": "0238",
+     "gender": "male",
+     "f0_hz": 149.0802,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.8824,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 41,
+     "id": "0239",
+     "gender": "female",
+     "f0_hz": 264.9797,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8493,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 42,
+     "id": "0240",
+     "gender": "male",
+     "f0_hz": 139.8255,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.9565,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 43,
+     "id": "0241",
+     "gender": "female",
+     "f0_hz": 258.6073,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.2893,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 44,
+     "id": "0445",
+     "gender": "male",
+     "f0_hz": 147.595,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4516,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 45,
+     "id": "0446",
+     "gender": "male",
+     "f0_hz": 143.221,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.2893,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 46,
+     "id": "0447",
+     "gender": "male",
+     "f0_hz": 168.5969,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.2112,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 47,
+     "id": "0448",
+     "gender": "male",
+     "f0_hz": 144.388,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.988,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 48,
+     "id": "0449",
+     "gender": "male",
+     "f0_hz": 170.7802,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.25,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 49,
+     "id": "0450",
+     "gender": "female",
+     "f0_hz": 244.6387,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.135,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 50,
+     "id": "0451",
+     "gender": "male",
+     "f0_hz": 143.238,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.9259,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 51,
+     "id": "0452",
+     "gender": "male",
+     "f0_hz": 245.8313,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.0606,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 52,
+     "id": "0453",
+     "gender": "female",
+     "f0_hz": 243.4725,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.8824,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 53,
+     "id": "0454",
+     "gender": "male",
+     "f0_hz": 124.223,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.2016,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 54,
+     "id": "0455",
+     "gender": "female",
+     "f0_hz": 237.8447,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.7143,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 55,
+     "id": "0456",
+     "gender": "male",
+     "f0_hz": 141.3336,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.6667,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 56,
+     "id": "0457",
+     "gender": "male",
+     "f0_hz": 174.4662,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.1429,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 57,
+     "id": "0458",
+     "gender": "male",
+     "f0_hz": 158.5431,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.1069,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 58,
+     "id": "0459",
+     "gender": "male",
+     "f0_hz": 149.2424,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.5866,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 59,
+     "id": "0460",
+     "gender": "male",
+     "f0_hz": 320.2894,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.3492,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 60,
+     "id": "0461",
+     "gender": "male",
+     "f0_hz": 167.4696,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.4516,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 61,
+     "id": "0462",
+     "gender": "male",
+     "f0_hz": 147.1971,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.3694,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 62,
+     "id": "0463",
+     "gender": "male",
+     "f0_hz": 158.4614,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.2893,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 63,
+     "id": "0464",
+     "gender": "male",
+     "f0_hz": 144.5236,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.25,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 64,
+     "id": "0465",
+     "gender": "male",
+     "f0_hz": 193.7784,
+     "gender_agreement": 0.0,
+     "morae_per_second": 5.8394,
+     "kana_cer": 0.0303,
+     "takes": 1
+    },
+    {
+     "k": 65,
+     "id": "0466",
+     "gender": "male",
+     "f0_hz": 176.1533,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.5359,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 66,
+     "id": "0467",
+     "gender": "male",
+     "f0_hz": 187.4445,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.8966,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 67,
+     "id": "0468",
+     "gender": "male",
+     "f0_hz": 168.0276,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.25,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 68,
+     "id": "0469",
+     "gender": "male",
+     "f0_hz": 169.6076,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.6667,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 69,
+     "id": "0470",
+     "gender": "male",
+     "f0_hz": 185.5202,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.0976,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 70,
+     "id": "0471",
+     "gender": "male",
+     "f0_hz": 162.1147,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.0241,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 71,
+     "id": "0472",
+     "gender": "male",
+     "f0_hz": 261.7238,
+     "gender_agreement": 0.0,
+     "morae_per_second": 5.4795,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 72,
+     "id": "0473",
+     "gender": "male",
+     "f0_hz": 194.9126,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.7227,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 73,
+     "id": "0474",
+     "gender": "male",
+     "f0_hz": 146.1695,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.5359,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 74,
+     "id": "0475",
+     "gender": "male",
+     "f0_hz": 193.9484,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.8966,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 75,
+     "id": "0476",
+     "gender": "male",
+     "f0_hz": 180.7099,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.1069,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 76,
+     "id": "0514",
+     "gender": "female",
+     "f0_hz": 212.9294,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.0314,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 77,
+     "id": "0515",
+     "gender": "female",
+     "f0_hz": 272.5825,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4935,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 78,
+     "id": "0516",
+     "gender": "male",
+     "f0_hz": 158.3731,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.3291,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 79,
+     "id": "0517",
+     "gender": "male",
+     "f0_hz": 245.6904,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.8027,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 80,
+     "id": "0521",
+     "gender": "male",
+     "f0_hz": 189.9866,
+     "gender_agreement": 0.0,
+     "morae_per_second": 5.988,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 81,
+     "id": "0522",
+     "gender": "male",
+     "f0_hz": 179.146,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.1429,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 82,
+     "id": "0525",
+     "gender": "male",
+     "f0_hz": 116.5415,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.2072,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 83,
+     "id": "0526",
+     "gender": "male",
+     "f0_hz": 185.9469,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.8027,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 84,
+     "id": "0528",
+     "gender": "male",
+     "f0_hz": 179.5546,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.993,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 85,
+     "id": "0529",
+     "gender": "male",
+     "f0_hz": 330.3023,
+     "gender_agreement": 0.0,
+     "morae_per_second": 5.298,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 86,
+     "id": "0531",
+     "gender": "male",
+     "f0_hz": 164.6305,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8966,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 87,
+     "id": "0938",
+     "gender": "male",
+     "f0_hz": 140.4528,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.8824,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 88,
+     "id": "0939",
+     "gender": "male",
+     "f0_hz": 121.0784,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 89,
+     "id": "0940",
+     "gender": "male",
+     "f0_hz": 164.2968,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8493,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 90,
+     "id": "0941",
+     "gender": "male",
+     "f0_hz": 149.4192,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.3291,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 91,
+     "id": "0942",
+     "gender": "male",
+     "f0_hz": 145.7321,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.1069,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 92,
+     "id": "0943",
+     "gender": "male",
+     "f0_hz": 145.5577,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8376,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 93,
+     "id": "0944",
+     "gender": "male",
+     "f0_hz": 222.3897,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.25,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 94,
+     "id": "0945",
+     "gender": "male",
+     "f0_hz": 167.9333,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.6225,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 95,
+     "id": "0946",
+     "gender": "male",
+     "f0_hz": 164.5479,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.0922,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 96,
+     "id": "0947",
+     "gender": "male",
+     "f0_hz": 201.1597,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.7227,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 97,
+     "id": "0948",
+     "gender": "male",
+     "f0_hz": 122.8784,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4935,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 98,
+     "id": "1455",
+     "gender": "male",
+     "f0_hz": 176.4651,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.7568,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 99,
+     "id": "1456",
+     "gender": "male",
+     "f0_hz": 138.7571,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.6225,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 100,
+     "id": "1457",
+     "gender": "male",
+     "f0_hz": 283.175,
+     "gender_agreement": 0.0,
+     "morae_per_second": 5.7143,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 101,
+     "id": "1458",
+     "gender": "male",
+     "f0_hz": 125.4815,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.2992,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 102,
+     "id": "1459",
+     "gender": "male",
+     "f0_hz": 167.6454,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.25,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 103,
+     "id": "1462",
+     "gender": "male",
+     "f0_hz": 159.1971,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.1429,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 104,
+     "id": "1464",
+     "gender": "male",
+     "f0_hz": 156.9393,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8027,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 105,
+     "id": "1465",
+     "gender": "male",
+     "f0_hz": 95.5982,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.7971,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 106,
+     "id": "1466",
+     "gender": "male",
+     "f0_hz": 170.9066,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.25,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 107,
+     "id": "1468",
+     "gender": "male",
+     "f0_hz": 169.6676,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.4103,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 108,
+     "id": "1469",
+     "gender": "male",
+     "f0_hz": 191.3598,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.7568,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 109,
+     "id": "1470",
+     "gender": "male",
+     "f0_hz": 155.9917,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8966,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 110,
+     "id": "1471",
+     "gender": "female",
+     "f0_hz": 256.5796,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.6667,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 111,
+     "id": "1472",
+     "gender": "female",
+     "f0_hz": 257.5266,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.7568,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 112,
+     "id": "1473",
+     "gender": "male",
+     "f0_hz": 153.1045,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.5359,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 113,
+     "id": "1555",
+     "gender": "male",
+     "f0_hz": 466.7915,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.0606,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 114,
+     "id": "1557",
+     "gender": "male",
+     "f0_hz": 139.9895,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.2992,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 115,
+     "id": "1558",
+     "gender": "male",
+     "f0_hz": 126.2656,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.25,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 116,
+     "id": "1561",
+     "gender": "male",
+     "f0_hz": 134.1601,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.015,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 117,
+     "id": "1563",
+     "gender": "male",
+     "f0_hz": 180.6228,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.3291,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 118,
+     "id": "1564",
+     "gender": "male",
+     "f0_hz": 169.3531,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.6225,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 119,
+     "id": "1734",
+     "gender": "female",
+     "f0_hz": 261.346,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.6225,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 120,
+     "id": "1735",
+     "gender": "female",
+     "f0_hz": 232.6403,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.1728,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 121,
+     "id": "1736",
+     "gender": "female",
+     "f0_hz": 256.3486,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4516,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 122,
+     "id": "1737",
+     "gender": "female",
+     "f0_hz": 250.667,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4935,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 123,
+     "id": "1738",
+     "gender": "female",
+     "f0_hz": 244.5272,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.7471,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 124,
+     "id": "1739",
+     "gender": "female",
+     "f0_hz": 264.832,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.3291,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 125,
+     "id": "1740",
+     "gender": "female",
+     "f0_hz": 238.3448,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.988,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 126,
+     "id": "1741",
+     "gender": "female",
+     "f0_hz": 271.8892,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.5359,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 127,
+     "id": "1742",
+     "gender": "female",
+     "f0_hz": 267.0282,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.9172,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 128,
+     "id": "1743",
+     "gender": "female",
+     "f0_hz": 269.2446,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4516,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 129,
+     "id": "1744",
+     "gender": "female",
+     "f0_hz": 246.8361,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.5866,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 130,
+     "id": "1745",
+     "gender": "female",
+     "f0_hz": 265.4835,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4103,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 131,
+     "id": "1746",
+     "gender": "female",
+     "f0_hz": 263.3268,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.0423,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 132,
+     "id": "1747",
+     "gender": "female",
+     "f0_hz": 263.5889,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.5789,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 133,
+     "id": "1748",
+     "gender": "female",
+     "f0_hz": 391.3356,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.3763,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 134,
+     "id": "1749",
+     "gender": "female",
+     "f0_hz": 256.2654,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.9444,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 135,
+     "id": "1750",
+     "gender": "female",
+     "f0_hz": 270.035,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.5789,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 136,
+     "id": "1784",
+     "gender": "female",
+     "f0_hz": 261.3134,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8966,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 137,
+     "id": "1785",
+     "gender": "female",
+     "f0_hz": 268.3802,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4516,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 138,
+     "id": "1786",
+     "gender": "female",
+     "f0_hz": 260.3529,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.6225,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 139,
+     "id": "1787",
+     "gender": "female",
+     "f0_hz": 273.7217,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.3492,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 140,
+     "id": "1788",
+     "gender": "female",
+     "f0_hz": 265.6551,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.9444,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 141,
+     "id": "1789",
+     "gender": "female",
+     "f0_hz": 256.5043,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4516,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 142,
+     "id": "1790",
+     "gender": "female",
+     "f0_hz": 270.1589,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.9444,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 143,
+     "id": "1791",
+     "gender": "female",
+     "f0_hz": 266.328,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.7568,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 144,
+     "id": "1792",
+     "gender": "female",
+     "f0_hz": 234.7154,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.1728,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 145,
+     "id": "1793",
+     "gender": "female",
+     "f0_hz": 272.1616,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8376,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 146,
+     "id": "1868",
+     "gender": "male",
+     "f0_hz": 156.6124,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.1728,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 147,
+     "id": "1869",
+     "gender": "male",
+     "f0_hz": 146.2128,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.5789,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 148,
+     "id": "1870",
+     "gender": "male",
+     "f0_hz": 209.6517,
+     "gender_agreement": 0.0,
+     "morae_per_second": 5.7971,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 149,
+     "id": "1871",
+     "gender": "male",
+     "f0_hz": 135.9816,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.5556,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 150,
+     "id": "1872",
+     "gender": "male",
+     "f0_hz": 264.7482,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.0241,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 151,
+     "id": "1874",
+     "gender": "male",
+     "f0_hz": 160.2121,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.848,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 152,
+     "id": "1875",
+     "gender": "male",
+     "f0_hz": 225.932,
+     "gender_agreement": 0.0,
+     "morae_per_second": 5.7471,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 153,
+     "id": "1876",
+     "gender": "male",
+     "f0_hz": 218.26,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.6225,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 154,
+     "id": "1878",
+     "gender": "male",
+     "f0_hz": 189.1558,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.1728,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 155,
+     "id": "1879",
+     "gender": "male",
+     "f0_hz": 222.6774,
+     "gender_agreement": 0.0,
+     "morae_per_second": 5.9172,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 156,
+     "id": "1880",
+     "gender": "female",
+     "f0_hz": 265.76,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.6225,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 157,
+     "id": "1881",
+     "gender": "female",
+     "f0_hz": 266.1723,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4516,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 158,
+     "id": "1882",
+     "gender": "female",
+     "f0_hz": 263.3699,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8966,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 159,
+     "id": "1884",
+     "gender": "female",
+     "f0_hz": 288.2473,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.5041,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 160,
+     "id": "1885",
+     "gender": "female",
+     "f0_hz": 254.9915,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.5359,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 161,
+     "id": "1886",
+     "gender": "female",
+     "f0_hz": 259.4138,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.8824,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 162,
+     "id": "1887",
+     "gender": "female",
+     "f0_hz": 374.9176,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.2112,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 163,
+     "id": "1888",
+     "gender": "female",
+     "f0_hz": 258.6856,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.2893,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 164,
+     "id": "1889",
+     "gender": "female",
+     "f0_hz": 258.7394,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.2893,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 165,
+     "id": "1890",
+     "gender": "female",
+     "f0_hz": 265.7372,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.9565,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 166,
+     "id": "1891",
+     "gender": "female",
+     "f0_hz": 258.4864,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.6667,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 167,
+     "id": "1899",
+     "gender": "female",
+     "f0_hz": 257.2061,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.9444,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 168,
+     "id": "1900",
+     "gender": "female",
+     "f0_hz": 260.0624,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4103,
+     "kana_cer": 0.0303,
+     "takes": 1
+    },
+    {
+     "k": 169,
+     "id": "1901",
+     "gender": "female",
+     "f0_hz": 265.4458,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.7114,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 170,
+     "id": "1903",
+     "gender": "female",
+     "f0_hz": 256.5233,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.7568,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 171,
+     "id": "1904",
+     "gender": "female",
+     "f0_hz": 253.3069,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4103,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 172,
+     "id": "1905",
+     "gender": "female",
+     "f0_hz": 247.4065,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4103,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 173,
+     "id": "1906",
+     "gender": "female",
+     "f0_hz": 261.6246,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.6667,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 174,
+     "id": "1907",
+     "gender": "female",
+     "f0_hz": 262.2352,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.993,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 175,
+     "id": "1908",
+     "gender": "female",
+     "f0_hz": 266.3473,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8027,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 176,
+     "id": "1909",
+     "gender": "female",
+     "f0_hz": 263.1537,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.988,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 177,
+     "id": "1910",
+     "gender": "female",
+     "f0_hz": 283.9041,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.7114,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 178,
+     "id": "1911",
+     "gender": "female",
+     "f0_hz": 263.599,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.7568,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 179,
+     "id": "1912",
+     "gender": "female",
+     "f0_hz": 270.4422,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.7114,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 180,
+     "id": "1913",
+     "gender": "female",
+     "f0_hz": 246.1554,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.0976,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 181,
+     "id": "1970",
+     "gender": "female",
+     "f0_hz": 270.762,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4516,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 182,
+     "id": "1971",
+     "gender": "female",
+     "f0_hz": 254.0062,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.25,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 183,
+     "id": "1972",
+     "gender": "male",
+     "f0_hz": 169.4036,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.2112,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 184,
+     "id": "1973",
+     "gender": "male",
+     "f0_hz": 170.5368,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.4103,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 185,
+     "id": "1974",
+     "gender": "male",
+     "f0_hz": 156.2412,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.7227,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 186,
+     "id": "1975",
+     "gender": "female",
+     "f0_hz": 245.9653,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.9259,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 187,
+     "id": "1976",
+     "gender": "female",
+     "f0_hz": 253.9722,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.9701,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 188,
+     "id": "1977",
+     "gender": "male",
+     "f0_hz": 145.4173,
+     "gender_agreement": 1.0,
+     "morae_per_second": 5.848,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 189,
+     "id": "1978",
+     "gender": "male",
+     "f0_hz": 290.099,
+     "gender_agreement": 0.0,
+     "morae_per_second": 5.8824,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 190,
+     "id": "1979",
+     "gender": "female",
+     "f0_hz": 276.2119,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.6225,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 191,
+     "id": "1980",
+     "gender": "male",
+     "f0_hz": 139.7317,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.0976,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 192,
+     "id": "1981",
+     "gender": "male",
+     "f0_hz": 183.1396,
+     "gender_agreement": 0.0,
+     "morae_per_second": 5.814,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 193,
+     "id": "1982",
+     "gender": "male",
+     "f0_hz": 158.8954,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.6667,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 194,
+     "id": "1983",
+     "gender": "female",
+     "f0_hz": 268.666,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8027,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 195,
+     "id": "2015",
+     "gender": "male",
+     "f0_hz": 160.438,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.4103,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 196,
+     "id": "2016",
+     "gender": "male",
+     "f0_hz": 145.5658,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.135,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 197,
+     "id": "2017",
+     "gender": "male",
+     "f0_hz": 140.1427,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.5574,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 198,
+     "id": "2018",
+     "gender": "male",
+     "f0_hz": 136.818,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.3291,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 199,
+     "id": "2019",
+     "gender": "male",
+     "f0_hz": 155.6996,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.0606,
+     "kana_cer": 0.0,
+     "takes": 1
+    }
+   ]
+  },
+  "lora_s500": {
+   "gender_agreement": 0.48,
+   "morae_per_second": 7.1304,
+   "kana_cer": 0.0,
+   "redrawn": 0,
+   "exhausted": 0,
+   "difference_from_base": {
+    "gender_agreement": {
+     "mean": -0.245,
+     "ci95": [
+      -0.315,
+      -0.175
+     ]
+    },
+    "morae_per_second": {
+     "mean": 0.7093,
+     "ci95": [
+      0.6793,
+      0.7408
+     ]
+    },
+    "kana_cer": {
+     "mean": -0.0003,
+     "ci95": [
+      -0.0008,
+      0.0
+     ]
+    }
+   },
+   "passes": false,
+   "per_prompt": [
+    {
+     "k": 0,
+     "id": "0015",
+     "gender": "male",
+     "f0_hz": 256.0984,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.0175,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 1,
+     "id": "0016",
+     "gender": "male",
+     "f0_hz": 197.9779,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.2072,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 2,
+     "id": "0017",
+     "gender": "male",
+     "f0_hz": 223.2052,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.5472,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 3,
+     "id": "0018",
+     "gender": "male",
+     "f0_hz": 226.0193,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.2993,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 4,
+     "id": "0019",
+     "gender": "male",
+     "f0_hz": 318.4086,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.9565,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 5,
+     "id": "0020",
+     "gender": "male",
+     "f0_hz": 132.5576,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.0423,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 6,
+     "id": "0021",
+     "gender": "male",
+     "f0_hz": 241.3596,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.3394,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 7,
+     "id": "0022",
+     "gender": "female",
+     "f0_hz": 392.6197,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.0922,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 8,
+     "id": "0023",
+     "gender": "male",
+     "f0_hz": 172.9756,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.1942,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 9,
+     "id": "0024",
+     "gender": "male",
+     "f0_hz": 235.3714,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.0423,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 10,
+     "id": "0025",
+     "gender": "male",
+     "f0_hz": 202.4722,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.4074,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 11,
+     "id": "0039",
+     "gender": "male",
+     "f0_hz": 208.7634,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.4074,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 12,
+     "id": "0040",
+     "gender": "male",
+     "f0_hz": 195.6753,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.5188,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 13,
+     "id": "0041",
+     "gender": "male",
+     "f0_hz": 262.3218,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.1429,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 14,
+     "id": "0042",
+     "gender": "male",
+     "f0_hz": 157.4793,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.0922,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 15,
+     "id": "0043",
+     "gender": "male",
+     "f0_hz": 215.976,
+     "gender_agreement": 0.0,
+     "morae_per_second": 8.1967,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 16,
+     "id": "0044",
+     "gender": "male",
+     "f0_hz": 268.018,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.2993,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 17,
+     "id": "0045",
+     "gender": "male",
+     "f0_hz": 267.2216,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.9365,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 18,
+     "id": "0046",
+     "gender": "male",
+     "f0_hz": 263.8622,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.2072,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 19,
+     "id": "0047",
+     "gender": "male",
+     "f0_hz": 160.0797,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.9444,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 20,
+     "id": "0048",
+     "gender": "male",
+     "f0_hz": 284.1734,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.9565,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 21,
+     "id": "0049",
+     "gender": "male",
+     "f0_hz": 194.547,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.5188,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 22,
+     "id": "0050",
+     "gender": "male",
+     "f0_hz": 220.7796,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.4074,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 23,
+     "id": "0051",
+     "gender": "male",
+     "f0_hz": 224.5995,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.0796,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 24,
+     "id": "0052",
+     "gender": "male",
+     "f0_hz": 297.718,
+     "gender_agreement": 0.0,
+     "morae_per_second": 8.1967,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 25,
+     "id": "0053",
+     "gender": "male",
+     "f0_hz": 222.7125,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.0922,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 26,
+     "id": "0054",
+     "gender": "male",
+     "f0_hz": 297.0645,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.1429,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 27,
+     "id": "0055",
+     "gender": "male",
+     "f0_hz": 226.522,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.2072,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 28,
+     "id": "0056",
+     "gender": "male",
+     "f0_hz": 278.5331,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.8966,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 29,
+     "id": "0226",
+     "gender": "male",
+     "f0_hz": 303.9745,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.6923,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 30,
+     "id": "0227",
+     "gender": "female",
+     "f0_hz": 374.4461,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.4074,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 31,
+     "id": "0228",
+     "gender": "female",
+     "f0_hz": 324.7406,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.1429,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 32,
+     "id": "0230",
+     "gender": "female",
+     "f0_hz": 320.3438,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.1429,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 33,
+     "id": "0231",
+     "gender": "male",
+     "f0_hz": 253.8716,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.0175,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 34,
+     "id": "0232",
+     "gender": "female",
+     "f0_hz": 343.4205,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.3529,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 35,
+     "id": "0233",
+     "gender": "female",
+     "f0_hz": 373.1729,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.2993,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 36,
+     "id": "0234",
+     "gender": "male",
+     "f0_hz": 237.7229,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.0796,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 37,
+     "id": "0235",
+     "gender": "male",
+     "f0_hz": 155.2946,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.0175,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 38,
+     "id": "0236",
+     "gender": "male",
+     "f0_hz": 158.7038,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.1429,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 39,
+     "id": "0237",
+     "gender": "male",
+     "f0_hz": 173.394,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.5188,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 40,
+     "id": "0238",
+     "gender": "male",
+     "f0_hz": 202.1337,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.7797,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 41,
+     "id": "0239",
+     "gender": "female",
+     "f0_hz": 322.2194,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.1942,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 42,
+     "id": "0240",
+     "gender": "male",
+     "f0_hz": 196.6064,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.5188,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 43,
+     "id": "0241",
+     "gender": "female",
+     "f0_hz": 284.491,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.993,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 44,
+     "id": "0445",
+     "gender": "male",
+     "f0_hz": 238.8124,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.9565,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 45,
+     "id": "0446",
+     "gender": "male",
+     "f0_hz": 187.1627,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.8027,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 46,
+     "id": "0447",
+     "gender": "male",
+     "f0_hz": 164.447,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.0423,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 47,
+     "id": "0448",
+     "gender": "male",
+     "f0_hz": 206.5079,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.8493,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 48,
+     "id": "0449",
+     "gender": "male",
+     "f0_hz": 190.4933,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.0175,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 49,
+     "id": "0450",
+     "gender": "female",
+     "f0_hz": 263.1814,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8966,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 50,
+     "id": "0451",
+     "gender": "male",
+     "f0_hz": 154.5386,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8966,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 51,
+     "id": "0452",
+     "gender": "male",
+     "f0_hz": 242.3847,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.7797,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 52,
+     "id": "0453",
+     "gender": "female",
+     "f0_hz": 276.4985,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8966,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 53,
+     "id": "0454",
+     "gender": "male",
+     "f0_hz": 188.258,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.8027,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 54,
+     "id": "0455",
+     "gender": "female",
+     "f0_hz": 230.3192,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.7568,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 55,
+     "id": "0456",
+     "gender": "male",
+     "f0_hz": 146.7539,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.1429,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 56,
+     "id": "0457",
+     "gender": "male",
+     "f0_hz": 278.9665,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.4074,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 57,
+     "id": "0458",
+     "gender": "male",
+     "f0_hz": 241.375,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.993,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 58,
+     "id": "0459",
+     "gender": "male",
+     "f0_hz": 271.6611,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.5359,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 59,
+     "id": "0460",
+     "gender": "male",
+     "f0_hz": 320.6055,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.9565,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 60,
+     "id": "0461",
+     "gender": "male",
+     "f0_hz": 183.7826,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.1429,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 61,
+     "id": "0462",
+     "gender": "male",
+     "f0_hz": 256.1914,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.1429,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 62,
+     "id": "0463",
+     "gender": "male",
+     "f0_hz": 227.8103,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.0796,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 63,
+     "id": "0464",
+     "gender": "male",
+     "f0_hz": 185.6943,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.9565,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 64,
+     "id": "0465",
+     "gender": "male",
+     "f0_hz": 174.5295,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.7227,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 65,
+     "id": "0466",
+     "gender": "male",
+     "f0_hz": 271.377,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.2072,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 66,
+     "id": "0467",
+     "gender": "male",
+     "f0_hz": 196.6961,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.3529,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 67,
+     "id": "0468",
+     "gender": "male",
+     "f0_hz": 247.7443,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.0175,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 68,
+     "id": "0469",
+     "gender": "male",
+     "f0_hz": 267.6653,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.2993,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 69,
+     "id": "0470",
+     "gender": "male",
+     "f0_hz": 254.1476,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.8376,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 70,
+     "id": "0471",
+     "gender": "male",
+     "f0_hz": 264.2367,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.7568,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 71,
+     "id": "0472",
+     "gender": "male",
+     "f0_hz": 171.7555,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.4935,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 72,
+     "id": "0473",
+     "gender": "male",
+     "f0_hz": 235.6274,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.2072,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 73,
+     "id": "0474",
+     "gender": "male",
+     "f0_hz": 174.341,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.2464,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 74,
+     "id": "0475",
+     "gender": "male",
+     "f0_hz": 242.7394,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.4074,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 75,
+     "id": "0476",
+     "gender": "male",
+     "f0_hz": 198.4215,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.8493,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 76,
+     "id": "0514",
+     "gender": "female",
+     "f0_hz": 235.6916,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.2016,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 77,
+     "id": "0515",
+     "gender": "female",
+     "f0_hz": 318.1517,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.1429,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 78,
+     "id": "0516",
+     "gender": "male",
+     "f0_hz": 278.3949,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.0922,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 79,
+     "id": "0517",
+     "gender": "male",
+     "f0_hz": 270.0495,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.3394,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 80,
+     "id": "0521",
+     "gender": "male",
+     "f0_hz": 221.9144,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.8493,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 81,
+     "id": "0522",
+     "gender": "male",
+     "f0_hz": 278.4472,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.5472,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 82,
+     "id": "0525",
+     "gender": "male",
+     "f0_hz": 244.4998,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.5472,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 83,
+     "id": "0526",
+     "gender": "male",
+     "f0_hz": 264.6577,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.2727,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 84,
+     "id": "0528",
+     "gender": "male",
+     "f0_hz": 205.6738,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.4627,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 85,
+     "id": "0529",
+     "gender": "male",
+     "f0_hz": 181.0097,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.5041,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 86,
+     "id": "0531",
+     "gender": "male",
+     "f0_hz": 273.6657,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.4074,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 87,
+     "id": "0938",
+     "gender": "male",
+     "f0_hz": 210.2399,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.8493,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 88,
+     "id": "0939",
+     "gender": "male",
+     "f0_hz": 158.9211,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.0796,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 89,
+     "id": "0940",
+     "gender": "male",
+     "f0_hz": 204.8743,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.2072,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 90,
+     "id": "0941",
+     "gender": "male",
+     "f0_hz": 148.3813,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.9565,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 91,
+     "id": "0942",
+     "gender": "male",
+     "f0_hz": 156.0251,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8966,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 92,
+     "id": "0943",
+     "gender": "male",
+     "f0_hz": 243.59,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.3394,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 93,
+     "id": "0944",
+     "gender": "male",
+     "f0_hz": 179.6961,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.9565,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 94,
+     "id": "0945",
+     "gender": "male",
+     "f0_hz": 167.4784,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.1429,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 95,
+     "id": "0946",
+     "gender": "male",
+     "f0_hz": 174.654,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.4627,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 96,
+     "id": "0947",
+     "gender": "male",
+     "f0_hz": 174.2388,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.2464,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 97,
+     "id": "0948",
+     "gender": "male",
+     "f0_hz": 174.2506,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.0796,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 98,
+     "id": "1455",
+     "gender": "male",
+     "f0_hz": 199.5088,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.2727,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 99,
+     "id": "1456",
+     "gender": "male",
+     "f0_hz": 360.8,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.2993,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 100,
+     "id": "1457",
+     "gender": "male",
+     "f0_hz": 337.0185,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.6667,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 101,
+     "id": "1458",
+     "gender": "male",
+     "f0_hz": 187.5508,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.9565,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 102,
+     "id": "1459",
+     "gender": "male",
+     "f0_hz": 175.7613,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.8966,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 103,
+     "id": "1462",
+     "gender": "male",
+     "f0_hz": 263.222,
+     "gender_agreement": 0.0,
+     "morae_per_second": 8.0,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 104,
+     "id": "1464",
+     "gender": "male",
+     "f0_hz": 229.3977,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.3529,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 105,
+     "id": "1465",
+     "gender": "male",
+     "f0_hz": 276.4398,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.6225,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 106,
+     "id": "1466",
+     "gender": "male",
+     "f0_hz": 182.0499,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.0922,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 107,
+     "id": "1468",
+     "gender": "male",
+     "f0_hz": 261.3241,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.0922,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 108,
+     "id": "1469",
+     "gender": "male",
+     "f0_hz": 228.2024,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.3529,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 109,
+     "id": "1470",
+     "gender": "male",
+     "f0_hz": 161.0404,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.4074,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 110,
+     "id": "1471",
+     "gender": "female",
+     "f0_hz": 283.9299,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.2993,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 111,
+     "id": "1472",
+     "gender": "female",
+     "f0_hz": 224.7859,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.2464,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 112,
+     "id": "1473",
+     "gender": "male",
+     "f0_hz": 158.079,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.1429,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 113,
+     "id": "1555",
+     "gender": "male",
+     "f0_hz": 297.4529,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.7797,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 114,
+     "id": "1557",
+     "gender": "male",
+     "f0_hz": 189.2178,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.0796,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 115,
+     "id": "1558",
+     "gender": "male",
+     "f0_hz": 224.6528,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.8966,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 116,
+     "id": "1561",
+     "gender": "male",
+     "f0_hz": 210.5203,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.7797,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 117,
+     "id": "1563",
+     "gender": "male",
+     "f0_hz": 239.36,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.0423,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 118,
+     "id": "1564",
+     "gender": "male",
+     "f0_hz": 158.5796,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.4074,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 119,
+     "id": "1734",
+     "gender": "female",
+     "f0_hz": 387.8959,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.5188,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 120,
+     "id": "1735",
+     "gender": "female",
+     "f0_hz": 302.7386,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.0922,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 121,
+     "id": "1736",
+     "gender": "female",
+     "f0_hz": 280.3233,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.2464,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 122,
+     "id": "1737",
+     "gender": "female",
+     "f0_hz": 271.2512,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.1429,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 123,
+     "id": "1738",
+     "gender": "female",
+     "f0_hz": 307.2767,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8027,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 124,
+     "id": "1739",
+     "gender": "female",
+     "f0_hz": 322.632,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.1942,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 125,
+     "id": "1740",
+     "gender": "female",
+     "f0_hz": 270.3366,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.9565,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 126,
+     "id": "1741",
+     "gender": "female",
+     "f0_hz": 325.8662,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.0922,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 127,
+     "id": "1742",
+     "gender": "female",
+     "f0_hz": 297.8688,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.993,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 128,
+     "id": "1743",
+     "gender": "female",
+     "f0_hz": 343.7238,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.1942,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 129,
+     "id": "1744",
+     "gender": "female",
+     "f0_hz": 304.7152,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.5359,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 130,
+     "id": "1745",
+     "gender": "female",
+     "f0_hz": 357.9235,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.0423,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 131,
+     "id": "1746",
+     "gender": "female",
+     "f0_hz": 331.8286,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.4074,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 132,
+     "id": "1747",
+     "gender": "female",
+     "f0_hz": 345.9413,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.2464,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 133,
+     "id": "1748",
+     "gender": "female",
+     "f0_hz": 384.0277,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.5041,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 134,
+     "id": "1749",
+     "gender": "female",
+     "f0_hz": 263.3925,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.3529,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 135,
+     "id": "1750",
+     "gender": "female",
+     "f0_hz": 388.7561,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.1429,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 136,
+     "id": "1784",
+     "gender": "female",
+     "f0_hz": 361.858,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.2993,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 137,
+     "id": "1785",
+     "gender": "female",
+     "f0_hz": 304.8167,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.2464,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 138,
+     "id": "1786",
+     "gender": "female",
+     "f0_hz": 332.6023,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.2993,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 139,
+     "id": "1787",
+     "gender": "female",
+     "f0_hz": 418.8571,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.1942,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 140,
+     "id": "1788",
+     "gender": "female",
+     "f0_hz": 347.7401,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.4627,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 141,
+     "id": "1789",
+     "gender": "female",
+     "f0_hz": 306.8293,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.0922,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 142,
+     "id": "1790",
+     "gender": "female",
+     "f0_hz": 279.0048,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.3529,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 143,
+     "id": "1791",
+     "gender": "female",
+     "f0_hz": 262.0985,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.2993,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 144,
+     "id": "1792",
+     "gender": "female",
+     "f0_hz": 294.5516,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.0423,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 145,
+     "id": "1793",
+     "gender": "female",
+     "f0_hz": 367.6971,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.5188,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 146,
+     "id": "1868",
+     "gender": "male",
+     "f0_hz": 163.616,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.993,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 147,
+     "id": "1869",
+     "gender": "male",
+     "f0_hz": 190.3591,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.1942,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 148,
+     "id": "1870",
+     "gender": "male",
+     "f0_hz": 218.9428,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.6225,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 149,
+     "id": "1871",
+     "gender": "male",
+     "f0_hz": 171.1213,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.5574,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 150,
+     "id": "1872",
+     "gender": "male",
+     "f0_hz": 303.3941,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.8966,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 151,
+     "id": "1874",
+     "gender": "male",
+     "f0_hz": 150.3851,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8027,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 152,
+     "id": "1875",
+     "gender": "male",
+     "f0_hz": 261.7848,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.6667,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 153,
+     "id": "1876",
+     "gender": "male",
+     "f0_hz": 266.736,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.2727,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 154,
+     "id": "1878",
+     "gender": "male",
+     "f0_hz": 218.3214,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.0796,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 155,
+     "id": "1879",
+     "gender": "male",
+     "f0_hz": 224.6756,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.7227,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 156,
+     "id": "1880",
+     "gender": "female",
+     "f0_hz": 355.3323,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.2072,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 157,
+     "id": "1881",
+     "gender": "female",
+     "f0_hz": 340.217,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.1429,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 158,
+     "id": "1882",
+     "gender": "female",
+     "f0_hz": 365.1685,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.6923,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 159,
+     "id": "1884",
+     "gender": "female",
+     "f0_hz": 367.6667,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.0423,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 160,
+     "id": "1885",
+     "gender": "female",
+     "f0_hz": 266.4739,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.1429,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 161,
+     "id": "1886",
+     "gender": "female",
+     "f0_hz": 273.5504,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.993,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 162,
+     "id": "1887",
+     "gender": "female",
+     "f0_hz": 367.4329,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8966,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 163,
+     "id": "1888",
+     "gender": "female",
+     "f0_hz": 407.0067,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.993,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 164,
+     "id": "1889",
+     "gender": "female",
+     "f0_hz": 332.1799,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.993,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 165,
+     "id": "1890",
+     "gender": "female",
+     "f0_hz": 374.9332,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.6336,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 166,
+     "id": "1891",
+     "gender": "female",
+     "f0_hz": 356.159,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.1429,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 167,
+     "id": "1899",
+     "gender": "female",
+     "f0_hz": 305.8359,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.4627,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 168,
+     "id": "1900",
+     "gender": "female",
+     "f0_hz": 332.8978,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.3529,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 169,
+     "id": "1901",
+     "gender": "female",
+     "f0_hz": 351.4963,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.4074,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 170,
+     "id": "1903",
+     "gender": "female",
+     "f0_hz": 264.2999,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.2072,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 171,
+     "id": "1904",
+     "gender": "female",
+     "f0_hz": 321.7951,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.9565,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 172,
+     "id": "1905",
+     "gender": "female",
+     "f0_hz": 310.4615,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.2464,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 173,
+     "id": "1906",
+     "gender": "female",
+     "f0_hz": 285.5886,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.2464,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 174,
+     "id": "1907",
+     "gender": "female",
+     "f0_hz": 271.6886,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.4074,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 175,
+     "id": "1908",
+     "gender": "female",
+     "f0_hz": 357.0173,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.2993,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 176,
+     "id": "1909",
+     "gender": "female",
+     "f0_hz": 326.3077,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8493,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 177,
+     "id": "1910",
+     "gender": "female",
+     "f0_hz": 379.9481,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.2993,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 178,
+     "id": "1911",
+     "gender": "female",
+     "f0_hz": 354.9887,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.2072,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 179,
+     "id": "1912",
+     "gender": "female",
+     "f0_hz": 382.1544,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.4627,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 180,
+     "id": "1913",
+     "gender": "female",
+     "f0_hz": 261.5729,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.993,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 181,
+     "id": "1970",
+     "gender": "female",
+     "f0_hz": 337.0876,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.0922,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 182,
+     "id": "1971",
+     "gender": "female",
+     "f0_hz": 353.4571,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.1429,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 183,
+     "id": "1972",
+     "gender": "male",
+     "f0_hz": 140.6898,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.9565,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 184,
+     "id": "1973",
+     "gender": "male",
+     "f0_hz": 191.7121,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.0922,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 185,
+     "id": "1974",
+     "gender": "male",
+     "f0_hz": 176.5313,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.3529,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 186,
+     "id": "1975",
+     "gender": "female",
+     "f0_hz": 235.1071,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.7797,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 187,
+     "id": "1976",
+     "gender": "female",
+     "f0_hz": 238.6119,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8027,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 188,
+     "id": "1977",
+     "gender": "male",
+     "f0_hz": 150.6913,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8027,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 189,
+     "id": "1978",
+     "gender": "male",
+     "f0_hz": 278.8472,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.7227,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 190,
+     "id": "1979",
+     "gender": "female",
+     "f0_hz": 367.3548,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.1942,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 191,
+     "id": "1980",
+     "gender": "male",
+     "f0_hz": 127.9267,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.8966,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 192,
+     "id": "1981",
+     "gender": "male",
+     "f0_hz": 160.2431,
+     "gender_agreement": 1.0,
+     "morae_per_second": 6.6667,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 193,
+     "id": "1982",
+     "gender": "male",
+     "f0_hz": 163.3476,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.2464,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 194,
+     "id": "1983",
+     "gender": "female",
+     "f0_hz": 356.3681,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.3529,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 195,
+     "id": "2015",
+     "gender": "male",
+     "f0_hz": 135.7307,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.0423,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 196,
+     "id": "2016",
+     "gender": "male",
+     "f0_hz": 158.3539,
+     "gender_agreement": 1.0,
+     "morae_per_second": 7.0423,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 197,
+     "id": "2017",
+     "gender": "male",
+     "f0_hz": 190.3406,
+     "gender_agreement": 0.0,
+     "morae_per_second": 8.1301,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 198,
+     "id": "2018",
+     "gender": "male",
+     "f0_hz": 226.7319,
+     "gender_agreement": 0.0,
+     "morae_per_second": 6.9565,
+     "kana_cer": 0.0,
+     "takes": 1
+    },
+    {
+     "k": 199,
+     "id": "2019",
+     "gender": "male",
+     "f0_hz": 206.1717,
+     "gender_agreement": 0.0,
+     "morae_per_second": 7.0423,
+     "kana_cer": 0.0,
+     "takes": 1
+    }
+   ]
+  }
+ }
+}

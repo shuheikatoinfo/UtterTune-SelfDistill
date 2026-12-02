@@ -1,0 +1,114 @@
+{
+ "note": "Read-only analyses after the Q2 result (DESIGN.md amendment of 2026-12-02, item 10). F0 = mean F0 of voiced frames (pYIN, 60-500 Hz), the Q2 scorer's measure.",
+ "lora_4000_weights": {
+  "caption_kv_lora_B_max_abs": 0.0,
+  "effective_weight_relative_change_mean_over_blocks": {
+   "gate": 0.0435,
+   "wk": 0.0293,
+   "wk_text": 0.0439,
+   "wk_speaker": 0.0337,
+   "wo": 0.0271,
+   "wq": 0.0281,
+   "wv": 0.0262,
+   "wv_text": 0.0426,
+   "wv_speaker": 0.029,
+   "wk_caption": 0.0,
+   "wv_caption": 0.0
+  },
+  "duration_predictor_relative_change": {
+   "caption_modulation_mean": 0.045,
+   "others_mean": 0.0611,
+   "null_caption": 0.0449
+  }
+ },
+ "full_weights_relative_change_vs_tag_base": {
+  "1000": {
+   "dit_attention_wq": 0.0052,
+   "dit_attention_wk_caption": 0.00011,
+   "dit_attention_wv_caption": 0.00011,
+   "caption_encoder": 0.0001,
+   "shared_text_backbone": 0.0073,
+   "text_encoder": 0.0051,
+   "duration_predictor": 0.0063,
+   "speaker_encoder": 0.005,
+   "mlp_w1": 0.0062
+  },
+  "4000": {
+   "dit_attention_wq": 0.0127,
+   "dit_attention_wk_caption": 0.00046,
+   "dit_attention_wv_caption": 0.00046,
+   "caption_encoder": 0.0004,
+   "shared_text_backbone": 0.0137,
+   "text_encoder": 0.0114,
+   "duration_predictor": 0.0175,
+   "speaker_encoder": 0.0113,
+   "mlp_w1": 0.0153
+  }
+ },
+ "shared_voices_f0_hz": {
+  "n": 2000,
+  "q10_25_50_75_90": [
+   272.7,
+   339.1,
+   375.6,
+   395.6,
+   410.9
+  ],
+  "share_above_165": 0.99,
+  "used_in_training_rows_15178": {
+   "voices": 1743,
+   "q10_25_50_75_90": [
+    276.6,
+    342.9,
+    375.7,
+    395.5,
+    410.9
+   ],
+   "share_above_165": 0.988
+  },
+  "eval_refs_42": {
+   "q10_25_50_75_90": [
+    121.5,
+    139.5,
+    189.2,
+    249.9,
+    269.8
+   ],
+   "share_above_165": 0.619
+  }
+ },
+ "teachers_decoded_240_f0_hz": {
+  "q10_25_50_75_90": [
+   247.2,
+   301.3,
+   355.6,
+   392.9,
+   415.4
+  ],
+  "share_above_165": 0.983,
+  "sample": "seed 0 of the 15,178 kept rows"
+ },
+ "q2_output_f0_hz_q10_25_50_75_90": {
+  "base": [
+   143.1,
+   155.7,
+   185.9,
+   260.1,
+   268.7
+  ],
+  "lora_4000": [
+   183.7,
+   223.2,
+   268.9,
+   312.8,
+   366.7
+  ],
+  "full_1000": [
+   175.6,
+   219.7,
+   322.6,
+   369.3,
+   391.4
+  ]
+ }
+}

@@ -9,7 +9,8 @@ kana CER (the guard's kana-whisper transcript of the kept take). Per model: the 
 redraw counts and, for every model but the base, the paired differences from the base with a
 bootstrap 95% interval over prompts (10,000 resamples, seed 20260901). Pass (DESIGN.md): gender
 agreement no more than 5 points below the base and kana CER no more than 0.01 above it, on the
-point estimates; the intervals are reported, not used.
+point estimates; the intervals are reported, not used. --skip-utmos leaves UTMOSv2 out (a probe that
+needs only the two pass measures; the key is then absent from the report).
 """
 from __future__ import annotations
 
@@ -33,7 +34,7 @@ def paired_interval(diff: np.ndarray) -> list[float]:
     return [round(float(x), 4) for x in np.percentile(means, [2.5, 97.5])]
 
 
-def score_model(root: Path, label: str, prompts: list[dict], sentence: str) -> dict[str, np.ndarray]:
+def score_model(root: Path, label: str, prompts: list[dict], sentence: str, with_utmos: bool) -> dict[str, np.ndarray]:
     records = {int(r["idx"]): r for r in json.loads((root / label / "guard_takes.json").read_text(encoding="utf-8"))}
     files = [str(root / label / f"{p['k']:03d}.wav") for p in prompts]
     f0 = np.array([mean_f0(f) for f in files])
@@ -43,7 +44,7 @@ def score_model(root: Path, label: str, prompts: list[dict], sentence: str) -> d
         "f0_hz": f0,
         "gender_agreement": (heard_female == named_female).astype(float),
         "morae_per_second": np.array([speaking_rate(f, sentence) for f in files]),
-        "utmosv2": utmos_seeded(files).mean(axis=1),
+        **({"utmosv2": utmos_seeded(files).mean(axis=1)} if with_utmos else {}),
         "kana_cer": np.array([sentence_cer(records[p["k"]].get("hyp"), sentence) for p in prompts]),
         "takes": np.array([int(records[p["k"]]["takes"]) for p in prompts]),
         "exhausted": np.array([bool(records[p["k"]].get("final_reason")) for p in prompts]),
@@ -55,17 +56,19 @@ def main() -> None:
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--labels", nargs="+", required=True, help="the base first, then the models")
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--skip-utmos", action="store_true", help="leave UTMOSv2 out (the slowest measure)")
     args = parser.parse_args()
     setup = json.loads((args.root / "prompts.json").read_text(encoding="utf-8"))
     prompts, sentence = setup["prompts"], setup["sentence"]
-    metrics = ("gender_agreement", "morae_per_second", "utmosv2", "kana_cer")
-    scores = {label: score_model(args.root, label, prompts, sentence) for label in args.labels}
+    metrics = ("gender_agreement", "morae_per_second", "kana_cer") if args.skip_utmos else (
+        "gender_agreement", "morae_per_second", "utmosv2", "kana_cer")
+    scores = {label: score_model(args.root, label, prompts, sentence, not args.skip_utmos) for label in args.labels}
     base_label = args.labels[0]
     base = scores[base_label]
     base_means = {m: float(np.nanmean(base[m])) for m in metrics}
     result = {
         "n_prompts": len(prompts), "sentence": sentence, "f0_threshold_hz": F0_THRESHOLD_HZ,
-        "utmosv2_seeds": list(UTMOS_SEEDS), "bootstrap": {"resamples": N_BOOT, "seed": BOOT_SEED},
+        "utmosv2_seeds": None if args.skip_utmos else list(UTMOS_SEEDS), "bootstrap": {"resamples": N_BOOT, "seed": BOOT_SEED},
         "pass_rule": "gender agreement >= base - 0.05 and kana CER <= base + 0.01 (point estimates)",
         "models": {},
     }
