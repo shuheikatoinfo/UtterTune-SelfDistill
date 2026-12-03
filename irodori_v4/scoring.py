@@ -75,6 +75,17 @@ def mean_f0(path: str) -> float:
     import librosa
 
     audio, sr = librosa.load(path, sr=16000)
+    return mean_f0_of_audio(audio, sr)
+
+
+def mean_f0_of_audio(audio: np.ndarray, sr: int) -> float:
+    """mean_f0 of audio in memory: resampled to 16 kHz as librosa.load does for a file."""
+    import librosa
+
+    audio = np.asarray(audio, dtype=np.float32).reshape(-1)
+    if int(sr) != 16000:
+        audio = librosa.resample(audio, orig_sr=int(sr), target_sr=16000)
+        sr = 16000
     f0, voiced, _ = librosa.pyin(audio, fmin=60.0, fmax=500.0, sr=sr, frame_length=1024)
     f0 = f0[voiced & np.isfinite(f0)]
     return float(f0.mean()) if f0.size else float("nan")

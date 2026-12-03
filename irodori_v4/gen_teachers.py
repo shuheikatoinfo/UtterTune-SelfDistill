@@ -29,6 +29,10 @@ Round 2 (DESIGN.md amendment of round 2) adds two plans; with neither option the
                            gender cycled), seed 12,345 + i + 100,000 x take + 1,000,000. The manifest
                            row has `caption` and no speaker, so the trainer conditions on the caption
                            alone (no other utterance is drawn as its reference).
+  --pitch-split-hz F       a take must also match the voice it was asked for: mean F0 (scoring.mean_f0,
+                           Q2's measure) at most F for a low voice or a 男性 caption, above F for a 女性
+                           caption (no condition on shared voices); a take that misses is redrawn like one
+                           that fails the reading check. Round 2 uses 200 Hz.
 Everything else (takes, length, reading check, drop) is round 1's rule.
 """
 from __future__ import annotations
@@ -47,6 +51,7 @@ sys.path.insert(0, str(HERE.parent / "scripts" / "teachers"))
 
 from coconut_prompts import training_prompts
 from reading_check import Checker
+from scoring import mean_f0_of_audio
 from synthesis import TagTTS
 
 MIN_SECONDS = 0.5
@@ -92,6 +97,8 @@ def main() -> None:
     parser.add_argument("--low-voices", type=Path, default=None, help="voice_pool.json of make_low_voices.py (set R)")
     parser.add_argument("--captions", type=Path, default=None, help="Coco-Nut train.csv: caption teachers on odd rows (set C)")
     parser.add_argument("--captions-exclude", type=Path, default=None, help="Coco-Nut test.csv, whose texts are left out")
+    parser.add_argument("--pitch-split-hz", type=float, default=None,
+                        help="redraw a low-voice or 男性-caption take above this mean F0, a 女性-caption take at or below it")
     args = parser.parse_args()
     if args.low_voices and args.captions:
         parser.error("--low-voices and --captions make different teacher sets; run them separately")
@@ -141,14 +148,29 @@ def main() -> None:
                 prompt, seed0 = None, SEED + i
                 voice = low_voices[(i // 2) % len(low_voices)] if low_voices and i % 2 == 1 else voices[i % NUM_VOICES]
                 condition = {"ref_latent": voice}
+            # Which side of the pitch split the take must fall on; None: no pitch condition.
+            want_low = None
+            if args.pitch_split_hz is not None:
+                if prompt is not None:
+                    want_low = prompt["gender"] == "male"
+                elif voice in low_voices:
+                    want_low = True
             fails = []
             for take in range(MAX_TAKES):
                 audio, sr = tts.synthesize(row["plain"], seed=seed0 + 100000 * take, **condition)
                 long_enough = audio.size >= int(MIN_SECONDS * sr)
                 heard, hyp = checker.heard(audio, sr, row["reading"]) if long_enough else (False, "")
-                if long_enough and heard:
+                f0 = None
+                if long_enough and heard and want_low is not None:
+                    # A take with no voiced frame (NaN) is on neither side and is redrawn.
+                    f0 = mean_f0_of_audio(audio, sr)
+                    pitch_ok = f0 <= args.pitch_split_hz if want_low else f0 > args.pitch_split_hz
+                else:
+                    pitch_ok = True
+                if long_enough and heard and pitch_ok:
                     break
-                fails.append({"take": take, "long_enough": long_enough, "hyp": hyp})
+                fails.append({"take": take, "long_enough": long_enough, "hyp": hyp,
+                              **({"f0_hz": round(float(f0), 2)} if f0 is not None else {})})
             else:
                 dropped.write(json.dumps({"row": i, "word": row["word"], "plain": row["plain"], "fails": fails}, ensure_ascii=False) + "\n")
                 dropped.flush()
@@ -168,6 +190,7 @@ def main() -> None:
                 "row": i, "text": row["phon"], "latent_path": str(latent_path.resolve()),
                 "num_frames": int(latent.shape[0]), **condition_fields, "original_text": row["plain"],
                 "target_surface": row["word"], "reading_accented": row["reading"], "take": take, "hyp": hyp,
+                **({"f0_hz": round(float(f0), 2), "takes_off_pitch": sum("f0_hz" in f for f in fails)} if f0 is not None else {}),
             }, ensure_ascii=False) + "\n")
             manifest.flush()
             if n % 50 == 0:
@@ -184,7 +207,11 @@ def main() -> None:
                    ("voice = shared voice (row mod 2000) on even rows, low voice ((row // 2) mod L) on odd rows"
                     if low_voices else "voice = shared voice (row mod 2000)")
                    + "; seed 12345 + row + 100000 x take; no caption")
+                + (f"; low-voice and 男性-caption takes need mean F0 <= {args.pitch_split_hz:g} Hz, "
+                   f"女性-caption takes > {args.pitch_split_hz:g} Hz" if args.pitch_split_hz is not None else "")
                 + "; no watermark",
+        "kept_after_pitch_redraw": sum(r.get("takes_off_pitch", 0) > 0 for r in kept),
+        "dropped_with_a_pitch_miss": sum(any("f0_hz" in f for f in r.get("fails", [])) for r in drops),
         "condition_counts": dict(Counter(r["speaker_id"].split(":")[0] if "speaker_id" in r else "caption" for r in kept)),
         "low_voices": len(low_voices),
         "text": args.text.name, "rows": args.rows or "all", "kept": len(kept), "dropped": len(drops),

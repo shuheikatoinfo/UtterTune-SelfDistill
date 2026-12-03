@@ -277,3 +277,14 @@ directory of the run except `r2/`) stays as it is and is reported as it is; r2 i
     without the base arms: about 2 h. In all about 17 h. Extrapolated from the trial and round 1, the training set
     after the filter would be about 21,000 rows (round 1: 15,178): about 7,700 shared-voice, 5,300 low-voice,
     3,900 male-caption and 4,000 female-caption teachers.
+11. **2026-12-03, approval and one more rule, before any r2 teacher.** The author approved items 1 to 10 after
+    listening to the trial's wavs, except that a 男性-caption teacher at 271 Hz sounded female: in the trial 29% of the
+    男性-caption teachers and 5% of the low-voice teachers were above 200 Hz. So a take must also match the voice it
+    was asked for: mean F0 (Q2's measure, on the take in memory) at most 200 Hz for a low-voice row (set R, odd rows)
+    and for a 男性 caption, above 200 Hz for a 女性 caption; no condition on shared-voice rows. A take that misses is
+    redrawn with the next seed, exactly like one that fails the reading check, within the same five takes; a row with
+    no take that passes all checks is dropped. 200 Hz lies between the base's Q2 outputs for 男性 prompts (median
+    160 Hz) and 女性 prompts (262 Hz). Each kept row records its F0 and how many takes missed on pitch; the
+    provenance counts kept rows that needed such a redraw and dropped rows with a pitch miss (`--pitch-split-hz 200`
+    in `gen_teachers.py`). Measuring F0 adds about 0.2 s per checked take: teachers about 13 h, the whole of r2 about
+    19 h.

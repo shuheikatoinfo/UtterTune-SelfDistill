@@ -7,7 +7,8 @@
 #                  command continues it
 #   low_voices     round 2: the pool of low-pitched reference voices (make_low_voices.py)
 #   teachers_r2    round 2 in place of `teachers`: set R (shared and low voices in turn), then set C
-#                  (caption teachers on the odd rows), then the same slow-teacher filter over both
+#                  (caption teachers on the odd rows), both with the 200 Hz pitch condition of
+#                  gen_teachers.py, then the same slow-teacher filter over both
 #   train_<m>      m = lora | full, 4,000 steps, checkpoints every 500
 #   validate_<m>   the 144 validation items at 500 / 1,000 / 2,000 / 4,000 steps, then the round-3 rule
 #   q1             the 319 test items: base arms once, the tag arm of each chosen checkpoint, measurement
@@ -72,8 +73,9 @@ for stage in "$@"; do
     teachers_r2)
       require_env COCONUT_TEST
       deadline=$(( $(date +%s) + ${TEACHERS_MAX_SECONDS:-31536000} ))
-      generate "$R/teachers/R" teachers_R "$deadline" --low-voices "$R/low_voices/voice_pool.json"
-      generate "$R/teachers/C" teachers_C "$deadline" --captions "$(dirname "$COCONUT_TEST")/train.csv" --captions-exclude "$COCONUT_TEST"
+      generate "$R/teachers/R" teachers_R "$deadline" --low-voices "$R/low_voices/voice_pool.json" --pitch-split-hz 200
+      generate "$R/teachers/C" teachers_C "$deadline" --captions "$(dirname "$COCONUT_TEST")/train.csv" --captions-exclude "$COCONUT_TEST" \
+        --pitch-split-hz 200
       filter_teachers "$R"/teachers/{R,C}/teachers_text_v3/teachers.jsonl "$R"/teachers/{R,C}/teachers_text_v4_new/teachers.jsonl ;;
     train_lora|train_full)
       m=${stage#train_}
