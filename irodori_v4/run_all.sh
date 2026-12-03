@@ -7,7 +7,7 @@
 #                  command continues it
 #   low_voices     round 2: the pool of low-pitched reference voices (make_low_voices.py)
 #   teachers_r2    round 2 in place of `teachers`: set R (shared and low voices in turn), then set C
-#                  (caption teachers on the odd rows), both with the 200 Hz pitch condition of
+#                  (caption teachers on the odd rows), both with the pitch condition (PITCH_SPLIT_HZ) of
 #                  gen_teachers.py, then the same slow-teacher filter over both
 #   train_<m>      m = lora | full, 4,000 steps, checkpoints every 500
 #   validate_<m>   the 144 validation items at 500 / 1,000 / 2,000 / 4,000 steps, then the round-3 rule
@@ -25,6 +25,9 @@ METRICS_PY=${METRICS_PY:-$REPO_ROOT/scripts/eval/.venv_metrics/bin/python}
 W=$DATA/v2/irodori_v41; R=$W${RUN_NAME:+/$RUN_NAME}; LOG=$W/logs/${RUN_NAME:+${RUN_NAME}_}
 ITEMS=$REPO_ROOT/preregistration/items; DERIVED=$REPO_ROOT/data/derived
 TEXTS="teachers_text_v3 teachers_text_v4_new"
+# Mean F0 that splits a male voice from a female one: Q2's pass rule and, in round 2, the teachers' pitch
+# condition. 165 Hz was round 1's; round 2 uses 200 Hz (DESIGN.md, r2 items 11 and 12).
+PITCH_SPLIT_HZ=$([ "${RUN_NAME:-}" = r2 ] && echo 200 || echo 165)
 mkdir -p "$W/logs" "$R"
 export EVAL_SPEAKERS_JSON=$DATA/eval_speakers/selected_42.json HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 say() { echo "[v41${RUN_NAME:+ $RUN_NAME}] $1 $(date +%F_%T)" | tee -a "${LOG}run_all.log"; }
@@ -73,9 +76,9 @@ for stage in "$@"; do
     teachers_r2)
       require_env COCONUT_TEST
       deadline=$(( $(date +%s) + ${TEACHERS_MAX_SECONDS:-31536000} ))
-      generate "$R/teachers/R" teachers_R "$deadline" --low-voices "$R/low_voices/voice_pool.json" --pitch-split-hz 200
+      generate "$R/teachers/R" teachers_R "$deadline" --low-voices "$R/low_voices/voice_pool.json" --pitch-split-hz "$PITCH_SPLIT_HZ"
       generate "$R/teachers/C" teachers_C "$deadline" --captions "$(dirname "$COCONUT_TEST")/train.csv" --captions-exclude "$COCONUT_TEST" \
-        --pitch-split-hz 200
+        --pitch-split-hz "$PITCH_SPLIT_HZ"
       filter_teachers "$R"/teachers/{R,C}/teachers_text_v3/teachers.jsonl "$R"/teachers/{R,C}/teachers_text_v4_new/teachers.jsonl ;;
     train_lora|train_full)
       m=${stage#train_}
@@ -106,7 +109,7 @@ for stage in "$@"; do
       for m in lora full; do
         "$PY" "$HERE/synthesize_captions.py" --coconut-test "$COCONUT_TEST" --label "$m" --model "$(checkpoint "$m" "$(chosen "$m")")" --out "$R/q2" > "${LOG}q2_$m.log" 2>&1
       done
-      (cd "$HERE" && "$METRICS_PY" score_captions.py --root "$R/q2" --labels base lora full --out "$R/q2/q2.json") > "${LOG}q2_score.log" 2>&1 ;;
+      (cd "$HERE" && "$METRICS_PY" score_captions.py --root "$R/q2" --labels base lora full --f0-threshold-hz "$PITCH_SPLIT_HZ" --out "$R/q2/q2.json") > "${LOG}q2_score.log" 2>&1 ;;
     *) echo "unknown stage $stage" >&2; exit 2 ;;
   esac
   say "$stage done"

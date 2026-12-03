@@ -288,3 +288,12 @@ directory of the run except `r2/`) stays as it is and is reported as it is; r2 i
     provenance counts kept rows that needed such a redraw and dropped rows with a pitch miss (`--pitch-split-hz 200`
     in `gen_teachers.py`). Measuring F0 adds about 0.2 s per checked take: teachers about 13 h, the whole of r2 about
     19 h.
+12. **2026-12-03, Q2's threshold for r2, before any r2 teacher.** The author moved r2's Q2 pass rule from 165 Hz to
+    200 Hz: gender agreement at 200 Hz no more than 5 points below the base, kana CER no more than 0.01 above it, on
+    point estimates; N, prompts, seeds and everything else as before. This is decided after seeing round 1's outputs,
+    and is recorded as such. Reasons: 165 Hz is badly placed for this model (the base's 男性-prompt clips have a median
+    F0 of 160 Hz, so the base itself agrees on 0.725 at 165 Hz and 0.905 at 200 Hz), and the r2 teachers are split at
+    200 Hz (item 11), so evaluation and data use one definition. It does not change any verdict seen so far: at 200 Hz
+    round 1 still fails (LoRA -38, full -36 points; base 0.905, LoRA 0.525, full 0.545). 165 Hz and the other
+    thresholds of item 6, with the AUC, stay as secondary numbers. Round 1's reported pass rule and numbers stay at
+    165 Hz; the r2 report puts round 1's 200 Hz numbers beside r2's.

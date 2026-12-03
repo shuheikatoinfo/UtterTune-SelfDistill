@@ -3,7 +3,8 @@
 
     python score_captions.py --root O --labels base lora full --out Q2.json
 
-Per clip: gender heard (mean F0 of voiced frames above 165 Hz = female), agreement with the gender
+Per clip: gender heard (mean F0 of voiced frames above the threshold = female; --f0-threshold-hz, 165 Hz
+in round 1, 200 Hz in round 2: DESIGN.md amendment r2 item 12), agreement with the gender
 the prompt names, speaking rate (morae per second), UTMOSv2 (mean over three seeds) and sentence
 kana CER (the guard's kana-whisper transcript of the kept take). Per model: the means, the guard's
 redraw counts and, for every model but the base, the paired differences from the base with a
@@ -25,7 +26,7 @@ import numpy as np
 
 from scoring import UTMOS_SEEDS, mean_f0, sentence_cer, speaking_rate, utmos_seeded
 
-F0_THRESHOLD_HZ = 165.0
+ROUND1_F0_THRESHOLD_HZ = 165.0
 MAX_AGREEMENT_DROP = 0.05
 MAX_CER_RISE = 0.01
 N_BOOT, BOOT_SEED = 10000, 20260901
@@ -47,11 +48,11 @@ def paired_interval(diff: np.ndarray) -> list[float]:
     return [round(float(x), 4) for x in np.percentile(means, [2.5, 97.5])]
 
 
-def score_model(root: Path, label: str, prompts: list[dict], sentence: str, with_utmos: bool) -> dict[str, np.ndarray]:
+def score_model(root: Path, label: str, prompts: list[dict], sentence: str, with_utmos: bool, threshold_hz: float) -> dict[str, np.ndarray]:
     records = {int(r["idx"]): r for r in json.loads((root / label / "guard_takes.json").read_text(encoding="utf-8"))}
     files = [str(root / label / f"{p['k']:03d}.wav") for p in prompts]
     f0 = np.array([mean_f0(f) for f in files])
-    heard_female = f0 > F0_THRESHOLD_HZ
+    heard_female = f0 > threshold_hz
     named_female = np.array([p["gender"] == "female" for p in prompts])
     return {
         "f0_hz": f0,
@@ -70,20 +71,22 @@ def main() -> None:
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--labels", nargs="+", required=True, help="the base first, then the models")
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--f0-threshold-hz", type=float, default=ROUND1_F0_THRESHOLD_HZ,
+                        help="mean F0 above which a clip is heard as female (the pass rule's gender agreement)")
     parser.add_argument("--skip-utmos", action="store_true", help="leave UTMOSv2 out (the slowest measure)")
     args = parser.parse_args()
     setup = json.loads((args.root / "prompts.json").read_text(encoding="utf-8"))
     prompts, sentence = setup["prompts"], setup["sentence"]
     metrics = ("gender_agreement", "morae_per_second", "kana_cer") if args.skip_utmos else (
         "gender_agreement", "morae_per_second", "utmosv2", "kana_cer")
-    scores = {label: score_model(args.root, label, prompts, sentence, not args.skip_utmos) for label in args.labels}
+    scores = {label: score_model(args.root, label, prompts, sentence, not args.skip_utmos, args.f0_threshold_hz) for label in args.labels}
     base_label = args.labels[0]
     base = scores[base_label]
     base_means = {m: float(np.nanmean(base[m])) for m in metrics}
     result = {
-        "n_prompts": len(prompts), "sentence": sentence, "f0_threshold_hz": F0_THRESHOLD_HZ,
+        "n_prompts": len(prompts), "sentence": sentence, "f0_threshold_hz": args.f0_threshold_hz,
         "utmosv2_seeds": None if args.skip_utmos else list(UTMOS_SEEDS), "bootstrap": {"resamples": N_BOOT, "seed": BOOT_SEED},
-        "pass_rule": "gender agreement >= base - 0.05 and kana CER <= base + 0.01 (point estimates)",
+        "pass_rule": f"gender agreement at {args.f0_threshold_hz:g} Hz >= base - 0.05 and kana CER <= base + 0.01 (point estimates)",
         "secondary": "agreement at other F0 thresholds and a threshold-free AUC; reported, never used for the pass",
         "models": {},
     }
