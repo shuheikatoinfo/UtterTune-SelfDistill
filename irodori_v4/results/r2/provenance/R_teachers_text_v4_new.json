@@ -1,0 +1,25 @@
+{
+ "rule": "first take of at most 5 that lasts >= 0.5 s and in which kana-whisper hears the target reading; voice = shared voice (row mod 2000) on even rows, low voice ((row // 2) mod L) on odd rows; seed 12345 + row + 100000 x take; no caption; low-voice and 男性-caption takes need mean F0 <= 200 Hz, 女性-caption takes > 200 Hz; no watermark",
+ "kept_after_pitch_redraw": 347,
+ "dropped_with_a_pitch_miss": 68,
+ "condition_counts": {
+  "shared": 9037,
+  "low": 8910
+ },
+ "low_voices": 1000,
+ "text": "teachers_text_v4_new.jsonl",
+ "rows": "all",
+ "kept": 17947,
+ "dropped": 892,
+ "takes_hist": {
+  "1": 16454,
+  "2": 1003,
+  "3": 272,
+  "4": 150,
+  "5": 68
+ },
+ "voices": 2000,
+ "seconds_this_run": 0,
+ "seconds_total": 26414,
+ "complete": true
+}

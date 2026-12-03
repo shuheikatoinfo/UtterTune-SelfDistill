@@ -1,0 +1,24 @@
+{
+ "rule": "first take of at most 5 that lasts >= 0.5 s and in which kana-whisper hears the target reading; odd rows only; no reference; Coco-Nut train caption, men and women in turn; seed 12345 + row + 100000 x take + 1000000; low-voice and 男性-caption takes need mean F0 <= 200 Hz, 女性-caption takes > 200 Hz; no watermark",
+ "kept_after_pitch_redraw": 290,
+ "dropped_with_a_pitch_miss": 63,
+ "condition_counts": {
+  "caption": 2217
+ },
+ "low_voices": 0,
+ "text": "teachers_text_v3.jsonl",
+ "rows": "all",
+ "kept": 2217,
+ "dropped": 138,
+ "takes_hist": {
+  "1": 1873,
+  "2": 200,
+  "3": 76,
+  "4": 46,
+  "5": 22
+ },
+ "voices": 2000,
+ "seconds_this_run": 0,
+ "seconds_total": 3808,
+ "complete": true
+}

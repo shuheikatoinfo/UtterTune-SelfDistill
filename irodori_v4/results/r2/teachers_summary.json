@@ -1,0 +1,178 @@
+{
+ "note": "Round 2 teachers (DESIGN.md r2 items 2-5, 11). Counts are rows; 'kept' is after the take rules, 'after filter' after the slow-teacher filter.",
+ "sets": {
+  "R/teachers_text_v3": {
+   "kept": 4485,
+   "dropped": 225,
+   "takes_hist": {
+    "1": 4095,
+    "2": 250,
+    "3": 86,
+    "4": 37,
+    "5": 17
+   },
+   "condition_counts": {
+    "shared": 2258,
+    "low": 2227
+   },
+   "kept_after_pitch_redraw": 108,
+   "dropped_with_a_pitch_miss": 20,
+   "seconds_total": 6394,
+   "complete": true
+  },
+  "R/teachers_text_v4_new": {
+   "kept": 17947,
+   "dropped": 892,
+   "takes_hist": {
+    "1": 16454,
+    "2": 1003,
+    "3": 272,
+    "4": 150,
+    "5": 68
+   },
+   "condition_counts": {
+    "shared": 9037,
+    "low": 8910
+   },
+   "kept_after_pitch_redraw": 347,
+   "dropped_with_a_pitch_miss": 68,
+   "seconds_total": 26414,
+   "complete": true
+  },
+  "C/teachers_text_v3": {
+   "kept": 2217,
+   "dropped": 138,
+   "takes_hist": {
+    "1": 1873,
+    "2": 200,
+    "3": 76,
+    "4": 46,
+    "5": 22
+   },
+   "condition_counts": {
+    "caption": 2217
+   },
+   "kept_after_pitch_redraw": 290,
+   "dropped_with_a_pitch_miss": 63,
+   "seconds_total": 3808,
+   "complete": true
+  },
+  "C/teachers_text_v4_new": {
+   "kept": 8790,
+   "dropped": 629,
+   "takes_hist": {
+    "1": 7552,
+    "2": 735,
+    "3": 273,
+    "4": 151,
+    "5": 79
+   },
+   "condition_counts": {
+    "caption": 8790
+   },
+   "kept_after_pitch_redraw": 1035,
+   "dropped_with_a_pitch_miss": 290,
+   "seconds_total": 16297,
+   "complete": true
+  }
+ },
+ "slow_teacher_filter": {
+  "in": 33439,
+  "kept": 24069,
+  "dropped": 9370,
+  "s_per_char_q10_50_90": {
+   "0.1": 0.174,
+   "0.5": 0.203,
+   "0.9": 0.25
+  }
+ },
+ "rows_by_condition": {
+  "shared": {
+   "kept": 11295,
+   "after_filter": 7417
+  },
+  "low": {
+   "kept": 11137,
+   "after_filter": 8037
+  },
+  "caption_male": {
+   "kept": 5351,
+   "after_filter": 4363
+  },
+  "caption_female": {
+   "kept": 5656,
+   "after_filter": 4252
+  }
+ },
+ "low_voice_rows_kept": 8037,
+ "caption_rows_kept": 8615,
+ "training_rows": 24069,
+ "teacher_f0_hz_sample": {
+  "n": 1000,
+  "rule": "seed 0 sample of the training rows, decoded; mean F0 of voiced frames",
+  "by_condition": {
+   "shared": {
+    "n": 317,
+    "q10_25_50_75_90": [
+     251.4,
+     305.0,
+     361.3,
+     396.0,
+     414.7
+    ],
+    "share_above_165": 0.981,
+    "share_above_200": 0.959
+   },
+   "low": {
+    "n": 322,
+    "q10_25_50_75_90": [
+     115.8,
+     133.6,
+     152.6,
+     167.3,
+     182.0
+    ],
+    "share_above_165": 0.276,
+    "share_above_200": 0.022
+   },
+   "caption_female": {
+    "n": 186,
+    "q10_25_50_75_90": [
+     224.3,
+     249.8,
+     264.3,
+     286.1,
+     370.1
+    ],
+    "share_above_165": 1.0,
+    "share_above_200": 0.995
+   },
+   "caption_male": {
+    "n": 175,
+    "q10_25_50_75_90": [
+     122.8,
+     136.1,
+     150.4,
+     167.7,
+     187.0
+    ],
+    "share_above_165": 0.274,
+    "share_above_200": 0.029
+   }
+  },
+  "all": {
+   "q10_25_50_75_90": [
+    130.1,
+    151.0,
+    200.0,
+    328.0,
+    392.8
+   ],
+   "share_above_200": 0.501
+  }
+ },
+ "round1_for_comparison": {
+  "training_rows": 15178,
+  "shared_voice_f0_share_above_165": 0.988
+ }
+}
