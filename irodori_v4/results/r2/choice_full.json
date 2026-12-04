@@ -1,0 +1,53 @@
+{
+ "rule": "lowest mean sentence kana CER of the tag arm over the 144 validation items; within 0.005 a tie, broken by higher mean UTMOSv2; excluded if more than 2 of the 105 selection items were redrawn or any exhausted the takes",
+ "utmosv2_seeds": [
+  0,
+  1,
+  2
+ ],
+ "table": {
+  "s500": {
+   "cer144": 0.0733,
+   "cer_sel105": 0.0855,
+   "cer_deveasy": 0.0402,
+   "redraw_sel105": 0,
+   "exhausted_sel105": 0,
+   "eligible": true,
+   "utmosv2_mean": 2.838,
+   "utmosv2_sd_over_seeds": 0.021
+  },
+  "s1000": {
+   "cer144": 0.0714,
+   "cer_sel105": 0.0823,
+   "cer_deveasy": 0.0421,
+   "redraw_sel105": 0,
+   "exhausted_sel105": 0,
+   "eligible": true,
+   "utmosv2_mean": 2.789,
+   "utmosv2_sd_over_seeds": 0.014
+  },
+  "s2000": {
+   "cer144": 0.0651,
+   "cer_sel105": 0.0748,
+   "cer_deveasy": 0.0392,
+   "redraw_sel105": 2,
+   "exhausted_sel105": 0,
+   "eligible": true,
+   "utmosv2_mean": 2.821,
+   "utmosv2_sd_over_seeds": 0.033
+  },
+  "s4000": {
+   "cer144": 0.0767,
+   "cer_sel105": 0.09,
+   "cer_deveasy": 0.0411,
+   "redraw_sel105": 0,
+   "exhausted_sel105": 0,
+   "eligible": true,
+   "utmosv2_mean": 2.799,
+   "utmosv2_sd_over_seeds": 0.008
+  }
+ },
+ "choice": "s2000",
+ "steps": 2000,
+ "note": "lowest CER"
+}

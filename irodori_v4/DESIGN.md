@@ -297,3 +297,23 @@ directory of the run except `r2/`) stays as it is and is reported as it is; r2 i
     round 1 still fails (LoRA -38, full -36 points; base 0.905, LoRA 0.525, full 0.545). 165 Hz and the other
     thresholds of item 6, with the AUC, stay as secondary numbers. Round 1's reported pass rule and numbers stay at
     165 Hz; the r2 report puts round 1's 200 Hz numbers beside r2's.
+13. **2026-12-04, the r2 run (results in `results/r2/`).** Everything ran once, as items 1 to 12 say; no job was
+    resumed except the teachers, which were split at a planned stop (`TEACHERS_MAX_SECONDS`), and nothing was chosen
+    again after seeing a result. GPU time: low voices and trial 62 min, teachers 683 + 201 min, LoRA 104 min, full
+    fine-tune 132 min, validation 72 min, Q1 73 min, Q2 32 min (about 22.6 h in all). After the author's budget of
+    680 min was set (from the second teacher job on), 614 min were used.
+    - Teachers: 33,439 kept (R 22,432 of 23,549; C 11,007 of 11,774); 1,780 kept rows needed a redraw for pitch and
+      441 dropped rows had a pitch miss among their takes. The slow-teacher filter kept 24,069 (shared 7,417, low
+      8,037, 男性 caption 4,363, 女性 caption 4,252). Decoded sample of 1,000 training teachers: 50% above 200 Hz
+      (round 1: 99% above 165 Hz); low-voice median 153 Hz, 男性-caption 150 Hz, 女性-caption 264 Hz, shared 361 Hz.
+    - Choice: LoRA 4,000 steps (144-item CER 0.0908 / 0.0752 / 0.0714 / 0.0738 at 500 / 1,000 / 2,000 / 4,000; 1,000
+      excluded for 3 redraws; 2,000 and 4,000 tied within 0.005, UTMOSv2 2.824 / 2.832). Full: 2,000 steps (CER
+      0.0733 / 0.0714 / 0.0651 / 0.0767). Redraws on the 105 selection items: LoRA 0 / 3 / 1 / 2, full 0 / 0 / 2 / 0.
+    - Q1 (base arms are round 1's): tag reading accuracy LoRA 0.8401, full 0.8809 (kana 0.9091, no edit 0.5956);
+      tag - kana -0.069 [-0.101, -0.039] and -0.028 [-0.061, 0.003]; LoRA - full -0.041 [-0.073, -0.010], p = 0.019.
+      Tag-arm redraws: LoRA 2, full 1, none exhausted.
+    - Q2 at 200 Hz: base 0.905, LoRA 0.870 (-3.5 points, interval -8.5 to +1.5), full 0.855 (-5.0 points, interval
+      -10.5 to +0.5); kana CER 0.0003 / 0.0003 / 0.0002. Both pass by the rule; the full fine-tune sits exactly on
+      the 5-point limit (0.855 >= 0.905 - 0.05). Secondary: at 165 Hz LoRA 0.710 and full 0.685 against the base's
+      0.725 (-1.5 and -4.0 points); AUC base 0.947, LoRA 0.956, full 0.992. UTMOSv2 3.08 -> 2.74 / 2.65; speaking
+      rate 6.42 -> 6.75 / 6.29 morae per second.

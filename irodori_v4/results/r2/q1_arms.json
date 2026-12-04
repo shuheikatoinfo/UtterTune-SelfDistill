@@ -1,0 +1,12 @@
+{
+ "lora": {
+  "noedit": "$W/q1/base",
+  "kana": "$W/q1/base",
+  "ours": "$W/r2/q1/lora"
+ },
+ "full": {
+  "noedit": "$W/q1/base",
+  "kana": "$W/q1/base",
+  "ours": "$W/r2/q1/full"
+ }
+}
